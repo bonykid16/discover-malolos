@@ -16,7 +16,6 @@ export function MapSection({ destinations }: { destinations: Destination[] }) {
           <SectionHeading
             id="map-title"
             tone="light"
-            eyebrow="Find your way"
             title="Explore the Historic Center"
             description="Barasoain Church, the Cathedral and Casa Real sit within a short walk of each other."
           />
@@ -36,7 +35,7 @@ export function MapSection({ destinations }: { destinations: Destination[] }) {
             ))}
           </ol>
           <ButtonLink href="/map" variant="gold" className="mt-8 self-start" trailingIcon={<ArrowRight aria-hidden className="size-4" />}>
-            Explore Map
+            Open the full map
           </ButtonLink>
         </div>
 

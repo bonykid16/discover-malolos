@@ -11,12 +11,11 @@ export function UpcomingEvents({ events }: { events: CityEvent[] }) {
       <div className="lg:pt-6">
         <SectionHeading
           id="events-title"
-          eyebrow="What's happening"
           title="Upcoming Events"
-          description="Be part of the celebrations and activities in our city."
+          description="Festivals and community events, listed once their dates are confirmed."
         />
         <ButtonLink href="/events" variant="outline" className="mt-8" trailingIcon={<ArrowRight aria-hidden className="size-4" />}>
-          View All Events
+          See all events
         </ButtonLink>
       </div>
 

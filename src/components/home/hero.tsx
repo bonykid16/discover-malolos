@@ -1,4 +1,4 @@
-import { Compass, Landmark } from "lucide-react";
+import { BookOpen, MapPin } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Photo } from "@/components/ui/photo";
 import { photos } from "@/data/photos";
@@ -16,20 +16,21 @@ export function Hero() {
         <div className="max-w-2xl">
           <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-gold">
             <span aria-hidden className="h-px w-10 bg-gold" />
-            Welcome to Malolos, Bulacan
+            Malolos, Bulacan
           </p>
           <h1 id="hero-title" className="mt-6 text-5xl leading-[1.02] text-white sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
-            Discover the Soul of <span className="text-gold">Malolos</span>
+            Where the Philippine <span className="text-gold">Republic</span> began
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/85">
-            Explore historic landmarks, local destinations, and the vibrant life of our city.
+            The Malolos Congress met at Barasoain Church in 1898, and the First Republic was inaugurated here in 1899. The church, the
+            Cathedral and Casa Real still stand a short walk apart.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href="/explore" variant="gold" icon={<Compass aria-hidden className="size-4" />}>
-              Explore Malolos
+            <ButtonLink href="/map" variant="gold" icon={<MapPin aria-hidden className="size-4" />}>
+              Plan a heritage walk
             </ButtonLink>
-            <ButtonLink href="/about" variant="outline-light" icon={<Landmark aria-hidden className="size-4" />}>
-              Discover the City
+            <ButtonLink href="/heritage" variant="outline-light" icon={<BookOpen aria-hidden className="size-4" />}>
+              Read the history
             </ButtonLink>
           </div>
         </div>

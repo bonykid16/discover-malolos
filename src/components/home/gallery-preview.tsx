@@ -12,12 +12,11 @@ export function GalleryPreview({ items }: { items: GalleryItem[] }) {
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <SectionHeading
           id="gallery-title"
-          eyebrow="Photo gallery"
           title="Malolos Through the Lens"
           description="Stone churches, street festivals and everyday corners of the city."
         />
         <ButtonLink href="/gallery" variant="outline" trailingIcon={<ArrowRight aria-hidden className="size-4" />}>
-          View Gallery
+          Open the gallery
         </ButtonLink>
       </div>
 

@@ -29,7 +29,7 @@ export default async function EventsPage() {
       />
 
       <section aria-labelledby="upcoming-title" className="container-page py-16 lg:py-20">
-        <SectionHeading id="upcoming-title" eyebrow="Upcoming" title="Upcoming Events" />
+        <SectionHeading id="upcoming-title" title="Upcoming Events" />
         {upcoming.length > 0 ? (
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {upcoming.map((e) => (
@@ -57,7 +57,7 @@ export default async function EventsPage() {
       {past.length > 0 ? (
         <section aria-labelledby="past-title" className="border-t border-line bg-white py-16 lg:py-20">
           <div className="container-page">
-            <SectionHeading id="past-title" eyebrow="Archive" title="Past Events" />
+            <SectionHeading id="past-title" title="Past Events" />
             <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {past.map((e) => (
                 <li key={e.id}>

@@ -12,12 +12,11 @@ export function LocalBusinesses({ businesses }: { businesses: Business[] }) {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
             id="business-title"
-            eyebrow="Support local"
-            title="Local Business Discovery"
+            title="Local Businesses"
             description="Restaurants, cafés, shops and services run by the people of Malolos."
           />
           <ButtonLink href="/businesses" variant="outline" trailingIcon={<ArrowRight aria-hidden className="size-4" />}>
-            Browse the Directory
+            Browse the directory
           </ButtonLink>
         </div>
 
