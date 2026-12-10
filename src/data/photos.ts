@@ -17,7 +17,7 @@ const alt: Record<CreditKey, string> = {
   kakanin: "A plate of Bulacan kakanin rice cakes, including suman and puto",
   "hardin-ng-bayani": "Shaded lawns and a bandstand at Hardin ng Bayani at Sining park",
   "heritage-house": "Ancestral house with ornate gates in the Malolos heritage town",
-  "capitol-monument": "Monument at the Bulacan Military Area Memorial Park facing the Provincial Capitol",
+  "capitol-monument": "Bulacan Military Area Park at the Bulacan Provincial Capitol",
   "barasoain-plaza": "Barasoain Church and its brick-paved plaza on Paseo del Congreso",
 };
 

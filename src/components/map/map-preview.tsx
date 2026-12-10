@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import type { MapPlace } from "./leaflet-map";
+import type { LeafletMapProps } from "./leaflet-map";
 
 // Leaflet touches `window`, so it only loads in the browser.
 const LeafletMap = dynamic(() => import("./leaflet-map"), {
@@ -13,6 +13,6 @@ const LeafletMap = dynamic(() => import("./leaflet-map"), {
   ),
 });
 
-export function MapPreview({ places }: { places: MapPlace[] }) {
-  return <LeafletMap places={places} zoom={16} />;
+export function MapPreview(props: LeafletMapProps) {
+  return <LeafletMap {...props} />;
 }

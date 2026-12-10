@@ -31,17 +31,27 @@ function pin(label: string) {
   });
 }
 
-type Props = {
+export type LeafletMapProps = {
   places: MapPlace[];
+  center?: [number, number];
   zoom?: number;
   className?: string;
   scrollWheelZoom?: boolean;
+  /** Show numbers on pins (matching a numbered list) instead of a dot. */
+  numbered?: boolean;
 };
 
-export default function LeafletMap({ places, zoom = 16, className = "", scrollWheelZoom = false }: Props) {
+export default function LeafletMap({
+  places,
+  center = MALOLOS_CENTER,
+  zoom = 16,
+  className = "",
+  scrollWheelZoom = false,
+  numbered = true,
+}: LeafletMapProps) {
   return (
     <MapContainer
-      center={MALOLOS_CENTER}
+      center={center}
       zoom={zoom}
       scrollWheelZoom={scrollWheelZoom}
       className={className}
@@ -53,7 +63,7 @@ export default function LeafletMap({ places, zoom = 16, className = "", scrollWh
         maxZoom={19}
       />
       {places.map((p, i) => (
-        <Marker key={p.id} position={[p.latitude, p.longitude]} icon={pin(String(i + 1))} title={p.name} alt={p.name}>
+        <Marker key={p.id} position={[p.latitude, p.longitude]} icon={pin(numbered ? String(i + 1) : "●")} title={p.name} alt={p.name}>
           <Popup>
             <span className="block text-[11px] font-semibold uppercase tracking-wider text-gold-deep">{p.category}</span>
             <strong className="mt-1 block font-serif text-base text-teal">{p.name}</strong>

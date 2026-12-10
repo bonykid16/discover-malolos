@@ -1,22 +1,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { MapPlace } from "@/components/map/leaflet-map";
 import { MapPreview } from "@/components/map/map-preview";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { toMapPlaces } from "@/lib/map";
 import type { Destination } from "@/lib/types";
 
 export function MapSection({ destinations }: { destinations: Destination[] }) {
-  const places: MapPlace[] = destinations
-    .filter((d) => d.latitude !== null && d.longitude !== null)
-    .map((d) => ({
-      id: d.id,
-      name: d.name,
-      href: `/explore/${d.slug}`,
-      category: d.category.name,
-      latitude: d.latitude!,
-      longitude: d.longitude!,
-    }));
+  const places = toMapPlaces(destinations);
 
   return (
     <section aria-labelledby="map-title" className="bg-teal py-20 text-white lg:py-24">

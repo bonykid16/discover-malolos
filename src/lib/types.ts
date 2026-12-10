@@ -39,6 +39,8 @@ export type Destination = {
   longitude: number | null;
   /** Where the coordinates were verified, e.g. a Wikidata item. */
   coordinateSource?: string;
+  /** Opening hours, fees, tips. Only shown when verified and entered in admin. */
+  visitorInfo: string | null;
   image: Photo | null;
   featured?: boolean;
 };
@@ -48,6 +50,7 @@ export type CityEvent = {
   slug: string;
   title: string;
   summary: string;
+  description: string[];
   startsAt: string;
   endsAt: string | null;
   location: string;
@@ -60,7 +63,34 @@ export type Business = {
   name: string;
   category: Category;
   summary: string;
+  description: string[];
   address: string;
+  phone: string | null;
+  website: string | null;
+  socials: { label: string; url: string }[];
+  latitude: number | null;
+  longitude: number | null;
+  image: Photo | null;
+  photos: Photo[];
+};
+
+export type Article = {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  /** Paragraphs of body text. */
+  content: string[];
+  author: string;
+  publishedAt: string;
+  image: Photo | null;
+};
+
+export type SearchResult = {
+  type: "Destination" | "Business" | "Event" | "Article";
+  title: string;
+  summary: string;
+  href: string;
   image: Photo | null;
 };
 

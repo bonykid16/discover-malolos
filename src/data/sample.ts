@@ -1,4 +1,4 @@
-import type { Business, Category, CityEvent, Destination, GalleryItem, SiteSettings } from "@/lib/types";
+import type { Article, Business, Category, CityEvent, Destination, GalleryItem, SiteSettings } from "@/lib/types";
 import { photos } from "./photos";
 
 /**
@@ -7,7 +7,7 @@ import { photos } from "./photos";
  * Rules followed here:
  * - Only well-documented landmarks; descriptions stay to widely published facts.
  * - Coordinates come from Wikidata (item IDs noted) — none are estimated.
- * - No events or businesses are invented: those lists stay empty until
+ * - No events, businesses or articles are invented: those lists stay empty until
  *   real records are published from the admin dashboard.
  * - No contact details are invented: settings stay empty until set in admin.
  */
@@ -35,6 +35,7 @@ export const destinations: Destination[] = [
     latitude: 14.84638,
     longitude: 120.8123,
     coordinateSource: "Wikidata Q4858463",
+    visitorInfo: null,
     image: photos["barasoain-plaza"],
     featured: true,
   },
@@ -53,6 +54,7 @@ export const destinations: Destination[] = [
     latitude: 14.84233,
     longitude: 120.811589,
     coordinateSource: "Wikidata Q1659761",
+    visitorInfo: null,
     image: photos["malolos-cathedral"],
   },
   {
@@ -70,7 +72,24 @@ export const destinations: Destination[] = [
     latitude: 14.84428,
     longitude: 120.81157,
     coordinateSource: "Wikidata Q55231339",
+    visitorInfo: null,
     image: photos["casa-real"],
+  },
+  {
+    id: "sample-hardin",
+    slug: "hardin-ng-bayani-at-sining",
+    name: "Hardin ng Bayani at Sining",
+    category: categories.parks,
+    summary: "A public garden in Malolos with shaded lawns, walkways and a bandstand — a quiet stop between heritage sites.",
+    description: [
+      "Hardin ng Bayani at Sining — the Garden of Heroes and Arts — is a public park in Malolos with mature shade trees, open lawns and a bandstand.",
+    ],
+    address: "Malolos, Bulacan",
+    // No verified coordinates yet, so this place is not shown on the map.
+    latitude: null,
+    longitude: null,
+    visitorInfo: null,
+    image: photos["hardin-ng-bayani"],
   },
 ];
 
@@ -79,6 +98,9 @@ export const events: CityEvent[] = [];
 
 /** Intentionally empty: businesses are only shown once real, published listings exist. */
 export const businesses: Business[] = [];
+
+/** Intentionally empty: articles are written and published from the admin dashboard. */
+export const articles: Article[] = [];
 
 export const gallery: GalleryItem[] = [
   { id: "g1", caption: "Barasoain Church", category: "Heritage", photo: photos["barasoain-church"] },
@@ -89,6 +111,8 @@ export const gallery: GalleryItem[] = [
   { id: "g6", caption: "Heritage town houses", category: "Heritage", photo: photos["heritage-house"] },
   { id: "g7", caption: "Singkaban street dancing", category: "Festivals", photo: photos["singkaban-festival-2"] },
   { id: "g8", caption: "Casa Real Shrine", category: "Heritage", photo: photos["casa-real"] },
+  { id: "g9", caption: "Barasoain Church plaza", category: "Heritage", photo: photos["barasoain-plaza"] },
+  { id: "g10", caption: "Bulacan Military Area Park, Provincial Capitol", category: "Parks", photo: photos["capitol-monument"] },
 ];
 
 export const settings: SiteSettings = {

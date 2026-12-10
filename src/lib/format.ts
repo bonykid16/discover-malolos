@@ -8,6 +8,14 @@ export function eventDateParts(iso: string) {
   };
 }
 
+export function formatDate(iso: string) {
+  return new Intl.DateTimeFormat("en-PH", { dateStyle: "long", timeZone: TZ }).format(new Date(iso));
+}
+
+export function formatEventTime(iso: string) {
+  return new Intl.DateTimeFormat("en-PH", { hour: "numeric", minute: "2-digit", timeZone: TZ }).format(new Date(iso));
+}
+
 export function formatEventDate(startsAt: string, endsAt: string | null) {
   const fmt = new Intl.DateTimeFormat("en-PH", { dateStyle: "medium", timeZone: TZ });
   const start = fmt.format(new Date(startsAt));
