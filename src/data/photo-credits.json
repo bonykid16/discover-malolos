@@ -108,5 +108,71 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barasoain_Church_facade.JPG",
     "attributionRequired": "true"
+  },
+  "congress-1898": {
+    "src": "/images/congress-1898.jpg",
+    "width": 707,
+    "height": 446,
+    "title": "File:Malolos Congress.png",
+    "author": "Unknown photographer",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malolos_Congress.png",
+    "attributionRequired": "false"
+  },
+  "congress-1898-hall": {
+    "src": "/images/congress-1898-hall.jpg",
+    "width": 600,
+    "height": 386,
+    "title": "File:Malolos congress.jpg",
+    "author": "Unknown photographer",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malolos_congress.jpg",
+    "attributionRequired": "false"
+  },
+  "aguinaldo-delegates-1929": {
+    "src": "/images/aguinaldo-delegates-1929.jpg",
+    "width": 1920,
+    "height": 1510,
+    "title": "File:General Aguinaldo (seated, center) and ten of the delegates to the first Assembly of Representatives that passed the Con - NARA - 530993.tif",
+    "author": "U.S. National Archives and Records Administration",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:General_Aguinaldo_(seated,_center)_and_ten_of_the_delegates_to_the_first_Assembly_of_Representatives_that_passed_the_Con_-_NARA_-_530993.tif",
+    "attributionRequired": "false"
+  },
+  "barasoain-marker": {
+    "src": "/images/barasoain-marker.jpg",
+    "width": 2000,
+    "height": 1506,
+    "title": "File:Church of Barasoain Historical Marker, Malolos, Bulacan, Sep 2025.jpg",
+    "author": "Ralff Nestor Nacor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church_of_Barasoain_Historical_Marker,_Malolos,_Bulacan,_Sep_2025.jpg",
+    "attributionRequired": "true"
+  },
+  "bautista-house": {
+    "src": "/images/bautista-house.jpg",
+    "width": 2000,
+    "height": 1506,
+    "title": "File:Bautista Ancestral House, Malolos, Bulacan, Sep 2025.jpg",
+    "author": "Ralff Nestor Nacor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bautista_Ancestral_House,_Malolos,_Bulacan,_Sep_2025.jpg",
+    "attributionRequired": "true"
+  },
+  "museo-republika": {
+    "src": "/images/museo-republika.jpg",
+    "width": 2000,
+    "height": 1506,
+    "title": "File:Museo ng Republika ng 1899, Malolos, Bulacan, Sep 2025.jpg",
+    "author": "Ralff Nestor Nacor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Museo_ng_Republika_ng_1899,_Malolos,_Bulacan,_Sep_2025.jpg",
+    "attributionRequired": "true"
   }
 }

@@ -19,6 +19,12 @@ const alt: Record<CreditKey, string> = {
   "heritage-house": "Ancestral house with ornate gates in the Malolos heritage town",
   "capitol-monument": "Bulacan Military Area Park at the Bulacan Provincial Capitol",
   "barasoain-plaza": "Barasoain Church and its brick-paved plaza on Paseo del Congreso",
+  "congress-1898": "Black-and-white photograph of delegates and onlookers in the decorated nave of Barasoain Church at the opening of the Malolos Congress",
+  "congress-1898-hall": "Black-and-white photograph of the Malolos Congress session hall inside Barasoain Church, with flags and rows of delegates",
+  "aguinaldo-delegates-1929": "Black-and-white group photograph of Emilio Aguinaldo, seated at centre, with ten former delegates in white suits",
+  "barasoain-marker": "Dark metal 1940 historical marker for the Church of Barasoain set into the church's stone wall",
+  "bautista-house": "Two-storey Bautista ancestral house with a carved wooden upper floor on a Malolos street",
+  "museo-republika": "Stone entrance of the Museo ng Republika ng 1899 at the Barasoain Church complex",
 };
 
 function photo(key: CreditKey): Photo {

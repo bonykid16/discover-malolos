@@ -20,7 +20,20 @@ export async function SiteFooter() {
     <footer className="relative mt-auto overflow-hidden bg-teal-deep text-white/80">
       <HeritageSkyline className="pointer-events-none absolute inset-x-0 bottom-0 h-40 w-full text-white/[0.06]" />
 
-      <div className="container-page relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.2fr]">
+      <div className="container-page relative pt-20">
+        <p className="max-w-3xl font-serif text-3xl leading-tight text-white sm:text-4xl lg:text-5xl">
+          Explore our heritage. Discover our city. <span className="italic text-gold">Experience Malolos.</span>
+        </p>
+        <div aria-hidden className="mt-10 flex items-center gap-4 text-gold/60">
+          <span className="h-px flex-1 bg-current" />
+          <svg viewBox="0 0 24 24" className="size-4" fill="currentColor">
+            <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" />
+          </svg>
+          <span className="h-px flex-1 bg-current" />
+        </div>
+      </div>
+
+      <div className="container-page relative grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.2fr]">
         <div className="max-w-sm">
           <Logo tone="light" />
           <p className="mt-5 text-sm leading-relaxed text-white/70">{site.description}</p>

@@ -18,6 +18,12 @@
   --color-charcoal: #252a2b;
   --color-muted: #5b6465;
 
+  /* Archival tones for the editorial sections. */
+  --color-paper: #f2e8d3;
+  --color-paper-deep: #e7d8b8;
+  --color-sepia: #6f5232;
+  --color-forest: #1c2b24;
+
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
@@ -87,6 +93,9 @@
   color: var(--color-teal);
 }
 
+/* Keep Leaflet's internal z-indexes (400–1000) inside the map, below the sticky header. */
+.leaflet-container { isolation: isolate; }
+
 /* Zoom buttons at a 44px tap size (Leaflet's default is 30px). */
 .leaflet-container .leaflet-bar a,
 .leaflet-touch.leaflet-container .leaflet-bar a {
@@ -94,4 +103,21 @@
   height: 44px;
   line-height: 44px;
   font-size: 20px;
+}
+
+/* Antique paper: warm base with a faint grain (SVG noise, no image request). */
+@utility bg-paper {
+  background-color: var(--color-paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .43 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 20% 0%, rgb(255 250 238 / 0.7), transparent 60%);
+}
+
+/* Small uppercase editorial label. */
+@utility kicker {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
 }
