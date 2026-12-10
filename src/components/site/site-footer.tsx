@@ -32,7 +32,7 @@ export async function SiteFooter() {
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center rounded-full border border-white/20 px-4 text-xs font-medium hover:border-gold hover:text-gold"
+                    className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-4 text-xs font-medium hover:border-gold hover:text-gold"
                   >
                     {s.label}
                   </a>
@@ -45,10 +45,10 @@ export async function SiteFooter() {
         {footerNav.map((group) => (
           <nav key={group.title} aria-label={group.title}>
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-gold">{group.title}</h2>
-            <ul className="mt-4 space-y-1">
+            <ul className="mt-3">
               {group.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="inline-flex min-h-9 items-center text-sm hover:text-white">
+                  <Link href={l.href} className="inline-flex min-h-11 items-center text-sm hover:text-white">
                     {l.label}
                   </Link>
                 </li>
@@ -99,14 +99,14 @@ export async function SiteFooter() {
       <div className="relative border-t border-white/10">
         <div className="container-page flex flex-col gap-4 py-6 text-xs text-white/60 lg:flex-row lg:items-center lg:justify-between">
           <p className="max-w-2xl leading-relaxed">{site.transparency}</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-5">
             <span>
               © <CopyrightYear /> {site.name}
             </span>
-            <Link href="/privacy" className="hover:text-white">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-white">
+            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-white">
               Terms of Use
             </Link>
           </div>

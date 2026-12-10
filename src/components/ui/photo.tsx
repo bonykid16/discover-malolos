@@ -62,7 +62,7 @@ export function PhotoCreditTag({ credit, className = "" }: { credit: NonNullable
       href={credit.sourceUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`absolute bottom-2 right-2 z-10 rounded bg-black/45 px-2 py-0.5 text-[10px] leading-4 text-white/85 backdrop-blur-sm hover:text-white ${className}`}
+      className={`absolute bottom-2 right-2 z-10 inline-flex min-h-6 items-center rounded bg-black/45 px-2 text-[11px] leading-4 text-white/85 backdrop-blur-sm hover:text-white ${className}`}
     >
       Photo: {credit.author} · {credit.license}
     </a>

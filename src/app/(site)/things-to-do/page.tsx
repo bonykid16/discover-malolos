@@ -26,7 +26,7 @@ const lead = {
 const ideas = [
   {
     title: "Step into political history",
-    text: "Casa Real Shrine houses the Museum of Philippine Political History, in the heart of the heritage district.",
+    text: "Casa Real Shrine houses the Museum of Philippine Political History, a short walk from Barasoain Church.",
     href: "/explore/casa-real-shrine",
     cta: "About Casa Real",
     photo: photos["casa-real"],
@@ -40,7 +40,7 @@ const ideas = [
   },
   {
     title: "Taste Bulacan kakanin",
-    text: "Look for suman, puto and kutsinta at markets and pasalubong shops — rice cakes the province is known for.",
+    text: "Look for suman, puto and kutsinta at markets and pasalubong shops. These rice cakes are what the province is known for.",
     href: "/food",
     cta: "Food & dining",
     photo: photos.kakanin,
@@ -94,7 +94,7 @@ export default async function ThingsToDoPage() {
               <div>
                 <h3 className="text-xl leading-snug text-teal">{idea.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">{idea.text}</p>
-                <Link href={idea.href} className="mt-3 inline-flex min-h-8 items-center gap-1.5 text-sm font-semibold text-teal after:absolute after:inset-0 group-hover:underline">
+                <Link href={idea.href} className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-teal after:absolute after:inset-0 group-hover:underline">
                   {idea.cta} <ArrowRight aria-hidden className="size-4" />
                 </Link>
               </div>

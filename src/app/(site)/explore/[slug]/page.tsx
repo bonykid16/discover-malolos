@@ -61,7 +61,7 @@ async function DestinationContent({ params }: { params: PageProps<"/explore/[slu
               {destination.category.name}
             </InfoRow>
             <InfoRow icon={Info} label="Hours & fees">
-              {destination.visitorInfo ?? "Not yet verified — please check locally before visiting."}
+              {destination.visitorInfo ?? "Not yet verified. Please check locally before visiting."}
             </InfoRow>
           </InfoPanel>
           {latitude !== null && longitude !== null ? (

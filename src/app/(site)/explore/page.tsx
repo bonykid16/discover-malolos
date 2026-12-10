@@ -23,7 +23,7 @@ export default async function ExplorePage() {
       <PageHeader
         eyebrow="Explore Malolos"
         title="Places to Discover"
-        description="Landmarks of the First Republic, quiet parks and the streets of the old town — start here to plan your visit."
+        description="Landmarks of the First Republic, quiet parks and the streets of the old town. Start here to plan your visit."
         image={photos["heritage-house"]}
         crumbs={[{ label: "Explore" }]}
       />

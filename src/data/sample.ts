@@ -26,7 +26,7 @@ export const destinations: Destination[] = [
     name: "Barasoain Church",
     category: categories.heritage,
     summary:
-      "The church where the Malolos Congress convened and the First Philippine Republic was inaugurated — a national symbol of Filipino independence.",
+      "The church where the Malolos Congress convened and the First Philippine Republic was inaugurated. It is a national symbol of Filipino independence.",
     description: [
       "Barasoain Church on Paseo del Congreso is one of the most important historic sites in the Philippines. In 1898 it served as the session hall of the Malolos Congress, which drafted the Malolos Constitution.",
       "On January 23, 1899, the First Philippine Republic was inaugurated here, earning the church its reputation as the cradle of democracy in the East.",
@@ -66,7 +66,7 @@ export const destinations: Destination[] = [
       "A Spanish colonial-era government house in the heritage district, now a shrine housing the Museum of Philippine Political History.",
     description: [
       "Casa Real is one of the historic buildings of the Malolos town center. Today it is a national shrine under the National Historical Commission of the Philippines.",
-      "It houses the Museo ng Kasaysayang Pampulitika ng Pilipinas — the Museum of Philippine Political History.",
+      "It houses the Museo ng Kasaysayang Pampulitika ng Pilipinas (the Museum of Philippine Political History).",
     ],
     address: "Malolos Historic Town Center, Malolos, Bulacan",
     latitude: 14.84428,
@@ -80,9 +80,9 @@ export const destinations: Destination[] = [
     slug: "hardin-ng-bayani-at-sining",
     name: "Hardin ng Bayani at Sining",
     category: categories.parks,
-    summary: "A public garden in Malolos with shaded lawns, walkways and a bandstand — a quiet stop between heritage sites.",
+    summary: "A public garden in Malolos with shaded lawns, walkways and a bandstand, a shaded stop between heritage sites.",
     description: [
-      "Hardin ng Bayani at Sining — the Garden of Heroes and Arts — is a public park in Malolos with mature shade trees, open lawns and a bandstand.",
+      "Hardin ng Bayani at Sining (Garden of Heroes and Arts) is a public park in Malolos with mature shade trees, open lawns and a bandstand.",
     ],
     address: "Malolos, Bulacan",
     // No verified coordinates yet, so this place is not shown on the map.

@@ -32,7 +32,7 @@ export default async function FoodPage() {
             id="kakanin-title"
             eyebrow="Local flavors"
             title="Kakanin and Bulakeño Cooking"
-            description="Bulacan has a long tradition of kakanin — rice cakes such as suman, puto and kutsinta — sold in public markets and pasalubong shops across the province. They are a good place to start."
+            description="Bulacan has a long tradition of kakanin (rice cakes such as suman, puto and kutsinta) sold in public markets and pasalubong shops across the province. They are a good place to start."
           />
         </div>
         <Photo photo={photos.kakanin} ratio="4/3" sizes="(min-width: 1024px) 45vw, 100vw" showCredit className="rounded-2xl shadow-card" />

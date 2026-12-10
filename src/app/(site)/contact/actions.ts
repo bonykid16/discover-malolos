@@ -36,7 +36,7 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
   if (!configured) {
     return {
       status: "error",
-      message: "Messages can't be delivered yet — the site's database is still being set up. Your text has been kept below; please try again later.",
+      message: "Messages can't be delivered yet: the site's database is still being set up. Your text has been kept below; please try again later.",
       values: raw,
     };
   }

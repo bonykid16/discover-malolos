@@ -86,3 +86,12 @@
 .leaflet-container a {
   color: var(--color-teal);
 }
+
+/* Zoom buttons at a 44px tap size (Leaflet's default is 30px). */
+.leaflet-container .leaflet-bar a,
+.leaflet-touch.leaflet-container .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  font-size: 20px;
+}

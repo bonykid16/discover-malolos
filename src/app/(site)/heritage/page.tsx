@@ -29,7 +29,7 @@ const timeline = [
   {
     year: "1899",
     title: "The Malolos Constitution",
-    text: "The congress drafted the Malolos Constitution, which was promulgated in January 1899 — the first republican constitution in Asia.",
+    text: "The congress drafted the Malolos Constitution, which was promulgated in January 1899. It was the first republican constitution in Asia.",
   },
   {
     year: "1899",

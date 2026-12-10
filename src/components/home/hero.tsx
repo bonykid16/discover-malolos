@@ -41,7 +41,7 @@ export function Hero() {
           href={image.credit.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute bottom-24 right-4 z-10 hidden text-[10px] text-white/60 hover:text-white md:block"
+          className="absolute bottom-24 right-4 z-10 hidden min-h-6 items-center text-[11px] text-white/70 md:inline-flex hover:text-white"
         >
           Barasoain Church · Photo: {image.credit.author}, {image.credit.license}
         </a>

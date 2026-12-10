@@ -34,7 +34,7 @@ export function FeaturedDestination({ destination }: { destination: Destination 
       </div>
 
       {credit ? (
-        <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="absolute bottom-3 right-4 text-xs text-white/70 hover:text-white">
+        <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="absolute bottom-2 right-4 inline-flex min-h-6 items-center text-xs text-white/70 hover:text-white">
           Photo: {credit.author}, {credit.license}
         </a>
       ) : null}

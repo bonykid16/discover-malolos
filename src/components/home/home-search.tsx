@@ -32,7 +32,7 @@ export function HomeSearch() {
           <span>Try</span>
           {suggestions.map((s, i) => (
             <span key={s}>
-              <Link href={`/search?q=${encodeURIComponent(s)}`} className="inline-flex min-h-8 items-center font-medium text-teal underline-offset-4 hover:underline">
+              <Link href={`/search?q=${encodeURIComponent(s)}`} className="inline-flex min-h-11 items-center font-medium text-teal underline-offset-4 hover:underline">
                 {s}
               </Link>
               {i < suggestions.length - 1 ? "," : null}
