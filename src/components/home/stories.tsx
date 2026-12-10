@@ -15,7 +15,7 @@ const guides: Story[] = [
     excerpt:
       "In 1889 a group of Malolos women asked permission to open a school where they could learn Spanish, and José Rizal wrote them a celebrated letter. Their story opens our history of the town.",
     href: "/heritage",
-    photo: photos["heritage-house"],
+    photo: photos["ancestral-house-pink"],
   },
   {
     kicker: "Food",
@@ -60,8 +60,7 @@ export function Stories({ articles }: { articles: Article[] }) {
       <div className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-6 border-b-2 border-teal pb-6">
           <div>
-            <p className="kicker text-sepia">{isArticles ? "City stories" : "Guides"}</p>
-            <h2 id="stories-title" className="mt-3 text-4xl leading-[1.05] text-teal sm:text-5xl">
+            <h2 id="stories-title" className="text-4xl leading-[1.05] text-teal sm:text-5xl">
               {isArticles ? "Stories from Malolos." : "Read before you go."}
             </h2>
           </div>
@@ -74,7 +73,7 @@ export function Stories({ articles }: { articles: Article[] }) {
         </div>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-14">
-          <article className="group relative lg:col-span-7">
+          <article className="motion-reveal group relative lg:col-span-7">
             <Photo
               photo={lead.photo}
               ratio="3/2"
@@ -82,7 +81,7 @@ export function Stories({ articles }: { articles: Article[] }) {
               imgClassName="transition-transform duration-700 group-hover:scale-[1.02]"
               showCredit
             />
-            <p className="kicker mt-7 text-sepia">{lead.kicker}</p>
+            <p className="mt-7 font-serif text-base italic text-sepia">{lead.kicker}</p>
             <h3 className="mt-3 text-3xl leading-tight text-teal sm:text-4xl">
               <Link href={lead.href} className="after:absolute after:inset-0 group-hover:text-gold-deep">
                 {lead.title}
@@ -93,10 +92,10 @@ export function Stories({ articles }: { articles: Article[] }) {
 
           <ul className="divide-y divide-charcoal/15 border-y border-charcoal/15 lg:col-span-5 lg:self-start">
             {rest.map((s) => (
-              <li key={s.href}>
+              <li key={s.href} className="motion-reveal">
                 <article className="group relative grid grid-cols-[1fr_7rem] items-center gap-5 py-6 sm:grid-cols-[1fr_9rem]">
                   <div>
-                    <p className="kicker text-[0.68rem] text-sepia">{s.kicker}</p>
+                    <p className="font-serif text-sm italic text-sepia">{s.kicker}</p>
                     <h3 className="mt-2 text-xl leading-snug text-teal">
                       <Link href={s.href} className="after:absolute after:inset-0 group-hover:text-gold-deep">
                         {s.title}

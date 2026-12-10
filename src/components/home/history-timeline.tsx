@@ -18,7 +18,7 @@ const entries: Entry[] = [
     year: "1898",
     date: "15 September",
     title: "The Congress convenes",
-    text: "The revolutionary congress opens at Barasoain Church, which serves as its session hall.",
+    text: "The revolutionary congress opens at Barasoain Church, which becomes its session hall.",
     print: { photo: photos["congress-1898-hall"], caption: "The session hall inside Barasoain Church, 1898." },
   },
   {
@@ -52,8 +52,7 @@ export function HistoryTimeline() {
       <div className="container-page">
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="kicker text-gold">A brief timeline</p>
-            <h2 id="timeline-title" className="mt-4 text-4xl leading-[1.05] text-white sm:text-5xl lg:text-6xl">
+            <h2 id="timeline-title" className="text-4xl leading-[1.05] text-white sm:text-5xl lg:text-6xl">
               From congress to commemoration.
             </h2>
           </div>
@@ -64,7 +63,7 @@ export function HistoryTimeline() {
             <li key={e.title} className="grid gap-6 border-b border-paper/15 py-10 lg:grid-cols-12 lg:gap-10 lg:py-14">
               <p className="lg:col-span-4">
                 <span className="block font-serif text-6xl leading-none text-gold sm:text-7xl lg:text-8xl">{e.year}</span>
-                <span className="kicker mt-3 block text-paper/60">{e.date}</span>
+                <span className="mt-2 block font-serif text-lg italic text-paper/70">{e.date}</span>
               </p>
               <div className="lg:col-span-4 lg:pt-3">
                 <h3 className="text-2xl text-white sm:text-3xl">{e.title}</h3>

@@ -17,8 +17,7 @@ export function MapSection({ destinations }: { destinations: Destination[] }) {
       />
       <div className="relative grid lg:min-h-[640px] lg:grid-cols-2">
         <div className="container-page py-20 lg:ml-auto lg:mr-0 lg:max-w-[40rem] lg:py-28 lg:pr-16">
-          <p className="kicker text-gold">City discovery</p>
-          <h2 id="map-title" className="mt-4 text-4xl leading-[1.05] sm:text-5xl">
+          <h2 id="map-title" className="text-4xl leading-[1.05] sm:text-5xl">
             Discover Malolos on the map.
           </h2>
           <p className="mt-5 max-w-md text-white/80">

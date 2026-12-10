@@ -9,9 +9,9 @@ export function Hero() {
   const image = photos["barasoain-church"];
   return (
     <section aria-labelledby="hero-title" className="relative -mt-20 flex min-h-[680px] items-end overflow-hidden bg-teal-deep md:h-[100svh] md:max-h-[960px]">
-      <Photo photo={image} ratio="fill" sizes="100vw" preload imgClassName="object-[60%_center]" />
+      <Photo photo={image} ratio="fill" sizes="100vw" preload imgClassName="motion-settle object-[60%_center]" />
       {/* Cinematic grade: dark at the edges, darkest behind the headline. */}
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_35%,transparent_20%,rgb(10_24_26/0.55)_75%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_35%,transparent_20%,color-mix(in_srgb,var(--color-teal-deep)_60%,transparent)_75%)]" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-teal-deep/95 via-teal-deep/45 to-transparent" />
       <div aria-hidden className="absolute inset-y-0 left-0 w-3/4 bg-gradient-to-r from-teal-deep/70 to-transparent" />
 

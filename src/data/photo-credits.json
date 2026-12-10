@@ -153,17 +153,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church_of_Barasoain_Historical_Marker,_Malolos,_Bulacan,_Sep_2025.jpg",
     "attributionRequired": "true"
   },
-  "bautista-house": {
-    "src": "/images/bautista-house.jpg",
-    "width": 2000,
-    "height": 1506,
-    "title": "File:Bautista Ancestral House, Malolos, Bulacan, Sep 2025.jpg",
-    "author": "Ralff Nestor Nacor",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bautista_Ancestral_House,_Malolos,_Bulacan,_Sep_2025.jpg",
-    "attributionRequired": "true"
-  },
   "museo-republika": {
     "src": "/images/museo-republika.jpg",
     "width": 2000,
@@ -173,6 +162,39 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Museo_ng_Republika_ng_1899,_Malolos,_Bulacan,_Sep_2025.jpg",
+    "attributionRequired": "true"
+  },
+  "singkaban-festival-3": {
+    "src": "/images/singkaban-festival-3.jpg",
+    "width": 2000,
+    "height": 1506,
+    "title": "File:Singkaban Festival 2025 in Paseo del Congreso St., Malolos, Bulacan (4).jpg",
+    "author": "Ralff Nestor Nacor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Singkaban_Festival_2025_in_Paseo_del_Congreso_St.,_Malolos,_Bulacan_(4).jpg",
+    "attributionRequired": "true"
+  },
+  "cojuangco-house": {
+    "src": "/images/cojuangco-house.jpg",
+    "width": 2000,
+    "height": 1506,
+    "title": "File:Jose C. Cojuangco Ancestral House, Malolos, Bulacan, Sep 2025.jpg",
+    "author": "Ralff Nestor Nacor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jose_C._Cojuangco_Ancestral_House,_Malolos,_Bulacan,_Sep_2025.jpg",
+    "attributionRequired": "true"
+  },
+  "ancestral-house-pink": {
+    "src": "/images/ancestral-house-pink.jpg",
+    "width": 2000,
+    "height": 1506,
+    "title": "File:An ancestral house in Malolos, Bulacan, Sep 2025.jpg",
+    "author": "Ralff Nestor Nacor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_ancestral_house_in_Malolos,_Bulacan,_Sep_2025.jpg",
     "attributionRequired": "true"
   }
 }

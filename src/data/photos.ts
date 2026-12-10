@@ -23,7 +23,9 @@ const alt: Record<CreditKey, string> = {
   "congress-1898-hall": "Black-and-white photograph of the Malolos Congress session hall inside Barasoain Church, with flags and rows of delegates",
   "aguinaldo-delegates-1929": "Black-and-white group photograph of Emilio Aguinaldo, seated at centre, with ten former delegates in white suits",
   "barasoain-marker": "Dark metal 1940 historical marker for the Church of Barasoain set into the church's stone wall",
-  "bautista-house": "Two-storey Bautista ancestral house with a carved wooden upper floor on a Malolos street",
+  "singkaban-festival-3": "Dancers in green and gold costumes with large headdresses parading down Paseo del Congreso during Singkaban 2025",
+  "cojuangco-house": "Two-storey Jose C. Cojuangco ancestral house with a wooden upper floor and red roof behind a garden and iron fence",
+  "ancestral-house-pink": "Pink two-storey ancestral house with stone ground floor, wooden doors and small-paned windows in Malolos",
   "museo-republika": "Stone entrance of the Museo ng Republika ng 1899 at the Barasoain Church complex",
 };
 

@@ -4,17 +4,16 @@ import { Photo } from "@/components/ui/photo";
 import { photos } from "@/data/photos";
 
 export function FoodCulture() {
-  const festival = photos["singkaban-festival-1"];
+  const festival = photos["singkaban-festival-3"];
   return (
-    <section aria-labelledby="culture-title" className="relative overflow-hidden bg-teal-deep text-white">
+    <section aria-labelledby="culture-title" className="relative overflow-clip bg-teal-deep text-white">
       <div className="relative min-h-[640px] lg:min-h-[820px]">
-        <Photo photo={festival} ratio="fill" sizes="100vw" />
+        <Photo photo={festival} ratio="fill" sizes="100vw" imgClassName="motion-drift" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-teal-deep via-teal-deep/80 to-teal-deep/40 lg:bg-gradient-to-r lg:from-teal-deep/90 lg:via-teal-deep/40 lg:to-transparent" />
 
         <div className="container-page relative grid min-h-[640px] items-end gap-12 pb-16 pt-40 lg:min-h-[820px] lg:grid-cols-12 lg:items-center lg:py-28">
           <div className="lg:col-span-5">
-            <p className="kicker text-gold">Food and culture</p>
-            <h2 id="culture-title" className="mt-4 text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+            <h2 id="culture-title" className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
               Colour on Paseo del Congreso.
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-white/85">
@@ -38,11 +37,11 @@ export function FoodCulture() {
 
           {/* Two prints laid over the festival photograph (desktop). */}
           <div className="relative hidden h-[560px] lg:col-span-6 lg:col-start-7 lg:block">
-            <figure className="absolute right-0 top-0 w-[62%] rotate-2 bg-white p-2.5 shadow-lift">
+            <figure className="absolute right-0 top-0 w-[62%] rotate-2 bg-print p-2.5 shadow-print">
               <Photo photo={photos["singkaban-festival-2"]} ratio="4/3" sizes="26vw" showCredit />
               <figcaption className="px-1 pt-2 text-xs text-charcoal/70">Singkaban street dancing</figcaption>
             </figure>
-            <figure className="absolute bottom-0 left-6 w-[52%] -rotate-3 bg-white p-2.5 shadow-lift">
+            <figure className="absolute bottom-0 left-6 w-[52%] -rotate-3 bg-print p-2.5 shadow-print">
               <Photo photo={photos.kakanin} ratio="4/3" sizes="22vw" showCredit />
               <figcaption className="px-1 pt-2 text-xs text-charcoal/70">Bulacan kakanin</figcaption>
             </figure>

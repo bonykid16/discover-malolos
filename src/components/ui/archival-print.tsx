@@ -15,8 +15,8 @@ type Props = {
  */
 export function ArchivalPrint({ photo, caption, sizes, className = "" }: Props) {
   return (
-    <figure className={className}>
-      <div className="bg-[#fbf8f1] p-2.5 shadow-[0_1px_2px_rgb(0_0_0/0.12),0_14px_30px_-14px_rgb(60_40_10/0.45)] sm:p-3">
+    <figure className={`motion-reveal ${className}`}>
+      <div className="bg-print p-2.5 shadow-print sm:p-3">
         <div className="relative" style={{ aspectRatio: `${photo.width} / ${photo.height}` }}>
           <Image src={photo.src} alt={photo.alt} fill sizes={sizes} className="object-cover" />
         </div>

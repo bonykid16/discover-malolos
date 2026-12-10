@@ -41,7 +41,7 @@ export function Photo({ photo, sizes, ratio = "4/3", className = "", imgClassNam
   }
 
   return (
-    <div className={`${frame} overflow-hidden bg-sand ${className}`}>
+    <div className={`${frame} overflow-clip bg-sand ${className}`}>
       <Image
         src={photo.src}
         alt={photo.alt}
