@@ -1,0 +1,101 @@
+import type { Business, Category, CityEvent, Destination, GalleryItem, SiteSettings } from "@/lib/types";
+import { photos } from "./photos";
+
+/**
+ * Temporary sample content used until Supabase is connected (Phase 4).
+ *
+ * Rules followed here:
+ * - Only well-documented landmarks; descriptions stay to widely published facts.
+ * - Coordinates come from Wikidata (item IDs noted) — none are estimated.
+ * - No events or businesses are invented: those lists stay empty until
+ *   real records are published from the admin dashboard.
+ * - No contact details are invented: settings stay empty until set in admin.
+ */
+
+export const categories: Record<string, Category> = {
+  heritage: { slug: "heritage", name: "Heritage & History" },
+  culture: { slug: "festivals-culture", name: "Festivals & Culture" },
+  food: { slug: "food-dining", name: "Food & Dining" },
+  parks: { slug: "parks-recreation", name: "Parks & Recreation" },
+};
+
+export const destinations: Destination[] = [
+  {
+    id: "sample-barasoain",
+    slug: "barasoain-church",
+    name: "Barasoain Church",
+    category: categories.heritage,
+    summary:
+      "The church where the Malolos Congress convened and the First Philippine Republic was inaugurated — a national symbol of Filipino independence.",
+    description: [
+      "Barasoain Church on Paseo del Congreso is one of the most important historic sites in the Philippines. In 1898 it served as the session hall of the Malolos Congress, which drafted the Malolos Constitution.",
+      "On January 23, 1899, the First Philippine Republic was inaugurated here, earning the church its reputation as the cradle of democracy in the East.",
+    ],
+    address: "Paseo del Congreso, Malolos, Bulacan",
+    latitude: 14.84638,
+    longitude: 120.8123,
+    coordinateSource: "Wikidata Q4858463",
+    image: photos["barasoain-plaza"],
+    featured: true,
+  },
+  {
+    id: "sample-cathedral",
+    slug: "malolos-cathedral",
+    name: "Malolos Cathedral",
+    category: categories.heritage,
+    summary:
+      "The Minor Basilica of the Immaculate Conception, seat of the Diocese of Malolos and a landmark of the city's historic center.",
+    description: [
+      "The Basilica Minore de Immaculada Concepcion stands at the heart of the old town, facing a plaza that fills with processions on feast days.",
+      "During the First Philippine Republic its convent served as the office of President Emilio Aguinaldo.",
+    ],
+    address: "Malolos Historic Town Center, Malolos, Bulacan",
+    latitude: 14.84233,
+    longitude: 120.811589,
+    coordinateSource: "Wikidata Q1659761",
+    image: photos["malolos-cathedral"],
+  },
+  {
+    id: "sample-casa-real",
+    slug: "casa-real-shrine",
+    name: "Casa Real Shrine",
+    category: categories.heritage,
+    summary:
+      "A Spanish colonial-era government house in the heritage district, now a shrine housing the Museum of Philippine Political History.",
+    description: [
+      "Casa Real is one of the historic buildings of the Malolos town center. Today it is a national shrine under the National Historical Commission of the Philippines.",
+      "It houses the Museo ng Kasaysayang Pampulitika ng Pilipinas — the Museum of Philippine Political History.",
+    ],
+    address: "Malolos Historic Town Center, Malolos, Bulacan",
+    latitude: 14.84428,
+    longitude: 120.81157,
+    coordinateSource: "Wikidata Q55231339",
+    image: photos["casa-real"],
+  },
+];
+
+/** Intentionally empty: events are only shown once real, published records exist. */
+export const events: CityEvent[] = [];
+
+/** Intentionally empty: businesses are only shown once real, published listings exist. */
+export const businesses: Business[] = [];
+
+export const gallery: GalleryItem[] = [
+  { id: "g1", caption: "Barasoain Church", category: "Heritage", photo: photos["barasoain-church"] },
+  { id: "g2", caption: "Singkaban Festival 2025", category: "Festivals", photo: photos["singkaban-festival-1"] },
+  { id: "g3", caption: "Malolos Cathedral", category: "Heritage", photo: photos["malolos-cathedral"] },
+  { id: "g4", caption: "Hardin ng Bayani at Sining", category: "Parks", photo: photos["hardin-ng-bayani"] },
+  { id: "g5", caption: "Bulacan kakanin", category: "Food", photo: photos.kakanin },
+  { id: "g6", caption: "Heritage town houses", category: "Heritage", photo: photos["heritage-house"] },
+  { id: "g7", caption: "Singkaban street dancing", category: "Festivals", photo: photos["singkaban-festival-2"] },
+  { id: "g8", caption: "Casa Real Shrine", category: "Heritage", photo: photos["casa-real"] },
+];
+
+export const settings: SiteSettings = {
+  siteName: "Discover Malolos",
+  tagline: "Explore our heritage. Discover our city. Experience Malolos.",
+  contactEmail: null,
+  contactPhone: null,
+  contactAddress: null,
+  socials: [],
+};

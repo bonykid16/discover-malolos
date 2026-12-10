@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/*
+ * Discover Malolos design tokens — "Modern Heritage".
+ * Brand colors come from the project brief; the deeper/lighter steps exist
+ * so text on light backgrounds keeps WCAG AA contrast (gold text uses gold-deep).
+ */
+@theme {
+  --color-teal: #17363a;
+  --color-teal-deep: #0f2427;
+  --color-teal-soft: #24494e;
+  --color-gold: #e8b84f;
+  --color-gold-bright: #f0c868;
+  --color-gold-deep: #8a661c;
+  --color-cream: #faf7f0;
+  --color-sand: #f1eadb;
+  --color-line: #e6dfd0;
+  --color-charcoal: #252a2b;
+  --color-muted: #5b6465;
+
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(23 54 58 / 0.06), 0 8px 24px -12px rgb(23 54 58 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(23 54 58 / 0.06), 0 18px 40px -18px rgb(23 54 58 / 0.35);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Leaflet controls should follow the brand rather than the default blue. */
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+.leaflet-container a {
+  color: var(--color-teal);
+}

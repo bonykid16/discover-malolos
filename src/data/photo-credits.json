@@ -1,0 +1,112 @@
+{
+  "barasoain-church": {
+    "src": "/images/barasoain-church.jpg",
+    "width": 2400,
+    "height": 1799,
+    "title": "File:Barasoain Church 2023.jpg",
+    "author": "Tagaaplaya",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barasoain_Church_2023.jpg",
+    "attributionRequired": "true"
+  },
+  "malolos-cathedral": {
+    "src": "/images/malolos-cathedral.jpg",
+    "width": 1800,
+    "height": 1350,
+    "title": "File:Malolos Cathedral - NHCP.jpg",
+    "author": "National Historical Commission of the Philippines",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malolos_Cathedral_-_NHCP.jpg",
+    "attributionRequired": "false"
+  },
+  "casa-real": {
+    "src": "/images/casa-real.jpg",
+    "width": 1800,
+    "height": 1350,
+    "title": "File:0725jfMalolos City, Bulacan Roads Shrine Landmarksfvf 36.jpg",
+    "author": "Judgefloro",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:0725jfMalolos_City,_Bulacan_Roads_Shrine_Landmarksfvf_36.jpg",
+    "attributionRequired": "false"
+  },
+  "singkaban-festival-1": {
+    "src": "/images/singkaban-festival-1.jpg",
+    "width": 1800,
+    "height": 1356,
+    "title": "File:Singkaban Festival 2025 in Paseo del Congreso St., Malolos, Bulacan (1).jpg",
+    "author": "Ralff Nestor Nacor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Singkaban_Festival_2025_in_Paseo_del_Congreso_St.,_Malolos,_Bulacan_(1).jpg",
+    "attributionRequired": "true"
+  },
+  "singkaban-festival-2": {
+    "src": "/images/singkaban-festival-2.jpg",
+    "width": 1800,
+    "height": 1356,
+    "title": "File:Singkaban Festival 2025 in Paseo del Congreso St., Malolos, Bulacan (3).jpg",
+    "author": "Ralff Nestor Nacor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Singkaban_Festival_2025_in_Paseo_del_Congreso_St.,_Malolos,_Bulacan_(3).jpg",
+    "attributionRequired": "true"
+  },
+  "kakanin": {
+    "src": "/images/kakanin.jpg",
+    "width": 1600,
+    "height": 1200,
+    "title": "File:1624Cuisine foods and delicacies in Bulacan Philippines 37.jpg",
+    "author": "Judgefloro",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1624Cuisine_foods_and_delicacies_in_Bulacan_Philippines_37.jpg",
+    "attributionRequired": "false"
+  },
+  "hardin-ng-bayani": {
+    "src": "/images/hardin-ng-bayani.jpg",
+    "width": 1800,
+    "height": 1350,
+    "title": "File:JfMalolosHardin5636Oplebuildingfvf 17.JPG",
+    "author": "Judgefloro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:JfMalolosHardin5636Oplebuildingfvf_17.JPG",
+    "attributionRequired": "true"
+  },
+  "heritage-house": {
+    "src": "/images/heritage-house.jpg",
+    "width": 1800,
+    "height": 1205,
+    "title": "File:IJVMalolosHeritageTown16.jpg",
+    "author": "IJVelas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:IJVMalolosHeritageTown16.jpg",
+    "attributionRequired": "true"
+  },
+  "capitol-monument": {
+    "src": "/images/capitol-monument.jpg",
+    "width": 1800,
+    "height": 1350,
+    "title": "File:09096jfBulacan Military Area Park Facade Bulacan Provincial Capitol Malolos Cityfvf 03.jpg",
+    "author": "Judgefloro",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:09096jfBulacan_Military_Area_Park_Facade_Bulacan_Provincial_Capitol_Malolos_Cityfvf_03.jpg",
+    "attributionRequired": "false"
+  },
+  "barasoain-plaza": {
+    "src": "/images/barasoain-plaza.jpg",
+    "width": 1800,
+    "height": 1200,
+    "title": "File:Barasoain Church facade.JPG",
+    "author": "User:Barrera marquez",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barasoain_Church_facade.JPG",
+    "attributionRequired": "true"
+  }
+}
