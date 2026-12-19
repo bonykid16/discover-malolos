@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { photos } from "@/data/photos";
 import type { Photo } from "@/lib/types";
+import { FocusHeading, Words } from "@/components/ui/focus-heading";
 
 type Tile = { name: string; note: string; href: string; photo: Photo; span: string };
 
@@ -25,9 +26,9 @@ export function HeritageMosaic() {
   return (
     <section aria-labelledby="mosaic-title" className="bg-cream py-20 lg:py-28">
       <div className="container-page">
-        <h2 id="mosaic-title" className="max-w-2xl text-4xl leading-[1.05] text-teal sm:text-5xl">
-          Stories carved in stone.
-        </h2>
+        <FocusHeading id="mosaic-title" className="max-w-2xl text-4xl leading-[1.05] text-teal sm:text-5xl">
+          <Words text="Stories carved in stone." />
+        </FocusHeading>
 
         <ul className="mt-12 grid auto-rows-[260px] gap-3 sm:grid-cols-4 sm:auto-rows-[230px] lg:auto-rows-[270px]">
           {tiles.map((t) => (

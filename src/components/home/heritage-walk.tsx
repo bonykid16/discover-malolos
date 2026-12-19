@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Photo } from "@/components/ui/photo";
 import type { Destination } from "@/lib/types";
+import { FocusHeading, Words } from "@/components/ui/focus-heading";
 
 /* Walk order through the old town center. Only places with recorded coordinates are drawn. */
 const ROUTE = ["barasoain-church", "casa-real-shrine", "malolos-cathedral"];
@@ -31,9 +32,9 @@ export function HeritageWalk({ destinations }: { destinations: Destination[] }) 
     <section aria-labelledby="walk-title" className="bg-teal-deep py-20 text-white lg:py-28">
       <div className="container-page grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <h2 id="walk-title" className="text-4xl leading-[1.05] sm:text-5xl">
-            A morning <em className="not-italic block text-gold">on foot.</em>
-          </h2>
+          <FocusHeading id="walk-title" className="text-4xl leading-[1.05] sm:text-5xl">
+            <Words text="A morning" /> <em className="not-italic block text-gold"><Words text="on foot." from={2} /></em>
+          </FocusHeading>
           <p className="mt-6 max-w-sm text-[17px] leading-relaxed text-white/80">
             The three landmarks of the Republic are close together: about {total} metres from first to last, measured in straight
             lines. Start at Barasoain and finish in the Cathedral plaza.

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { photos } from "@/data/photos";
+import { FocusHeading, Words } from "@/components/ui/focus-heading";
 
 const then = photos["congress-1898"];
 const now = photos["barasoain-interior"];
@@ -18,9 +19,9 @@ export function ThenAndNow() {
     <section aria-labelledby="then-now-title" className="bg-paper py-20 text-charcoal lg:py-28">
       <div className="container-page">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h2 id="then-now-title" className="text-4xl leading-[1.05] text-teal sm:text-5xl lg:col-span-7">
-            The same nave, <em className="not-italic text-sepia">1898 and today.</em>
-          </h2>
+          <FocusHeading id="then-now-title" className="text-4xl leading-[1.05] text-teal sm:text-5xl lg:col-span-7">
+            <Words text="The same nave," /> <em className="not-italic text-sepia"><Words text="1898 and today." from={3} /></em>
+          </FocusHeading>
           <p className="max-w-md text-[17px] leading-relaxed text-charcoal/80 lg:col-span-5">
             Drag across the photograph. On the left, delegates fill Barasoain Church for the opening of the Malolos Congress. On the
             right, the same view down the aisle in 2025.

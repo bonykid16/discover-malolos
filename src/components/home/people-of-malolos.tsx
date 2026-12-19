@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Photo } from "@/components/ui/photo";
 import { photos } from "@/data/photos";
 import type { Photo as PhotoType } from "@/lib/types";
+import { FocusHeading, Words } from "@/components/ui/focus-heading";
 
 type Person = { name: string; role: string; text: string; photo: PhotoType };
 
@@ -42,9 +43,9 @@ export function PeopleOfMalolos() {
     <section aria-labelledby="people-title" className="bg-sand py-20 lg:py-32">
       <div className="container-page">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h2 id="people-title" className="text-4xl leading-[1.05] sm:text-5xl lg:col-span-6 lg:text-6xl">
-            The people behind <span className="text-sepia">the Republic.</span>
-          </h2>
+          <FocusHeading id="people-title" className="text-4xl leading-[1.05] sm:text-5xl lg:col-span-6 lg:text-6xl">
+            <Words text="The people behind" /> <span className="text-sepia"><Words text="the Republic." from={3} /></span>
+          </FocusHeading>
           <p className="max-w-md text-lg leading-relaxed text-charcoal/80 lg:col-span-5 lg:col-start-8">
             Malolos made history through people as much as buildings: young women who fought for their schooling, and the leaders
             who met here in 1898 and 1899.

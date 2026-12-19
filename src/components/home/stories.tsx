@@ -4,6 +4,7 @@ import { Photo } from "@/components/ui/photo";
 import { photos } from "@/data/photos";
 import { formatDate } from "@/lib/format";
 import type { Article, Photo as PhotoType } from "@/lib/types";
+import { FocusHeading, Words } from "@/components/ui/focus-heading";
 
 type Story = { kicker: string; title: string; excerpt: string; href: string; photo: PhotoType | null };
 
@@ -60,9 +61,9 @@ export function Stories({ articles }: { articles: Article[] }) {
       <div className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-6 border-b-2 border-teal pb-6">
           <div>
-            <h2 id="stories-title" className="text-4xl leading-[1.05] text-teal sm:text-5xl">
-              {isArticles ? "Stories from Malolos." : "Read before you go."}
-            </h2>
+            <FocusHeading id="stories-title" className="text-4xl leading-[1.05] text-teal sm:text-5xl">
+              <Words text={isArticles ? "Stories from Malolos." : "Read before you go."} />
+            </FocusHeading>
           </div>
           {isArticles ? (
             <Link href="/articles" className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal">

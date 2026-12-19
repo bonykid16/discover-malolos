@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Photo } from "@/components/ui/photo";
 import { photos } from "@/data/photos";
+import { FocusHeading, Words } from "@/components/ui/focus-heading";
 
 /** Malolos links per Wikipedia's articles on gorgoria, inipit and Alberta Uitangcoy-Santos. */
 const sweets = [
@@ -31,9 +32,9 @@ export function FoodCulture() {
     <section aria-labelledby="culture-title" className="overflow-clip bg-teal-deep py-20 text-white lg:py-32">
       <div className="container-page">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h2 id="culture-title" className="text-4xl leading-[1.05] sm:text-5xl lg:col-span-6 lg:text-6xl">
-            Colour on <span className="text-gold">Paseo del Congreso.</span>
-          </h2>
+          <FocusHeading id="culture-title" className="text-4xl leading-[1.05] sm:text-5xl lg:col-span-6 lg:text-6xl">
+            <Words text="Colour on" /> <span className="text-gold"><Words text="Paseo del Congreso." from={2} /></span>
+          </FocusHeading>
           <p className="max-w-md text-lg leading-relaxed text-white/80 lg:col-span-5 lg:col-start-8">
             Singkaban, the provincial festival of Bulacan, brings street dancers in bright costumes down the same avenue as Barasoain
             Church.

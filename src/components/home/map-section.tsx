@@ -4,6 +4,7 @@ import { MapPreview } from "@/components/map/map-preview";
 import { ButtonLink } from "@/components/ui/button";
 import { toMapPlaces } from "@/lib/map";
 import type { Destination } from "@/lib/types";
+import { FocusHeading, Words } from "@/components/ui/focus-heading";
 
 export function MapSection({ destinations }: { destinations: Destination[] }) {
   const places = toMapPlaces(destinations);
@@ -17,9 +18,9 @@ export function MapSection({ destinations }: { destinations: Destination[] }) {
       />
       <div className="relative grid lg:min-h-[640px] lg:grid-cols-2">
         <div className="container-page py-20 lg:ml-auto lg:mr-0 lg:max-w-[40rem] lg:py-28 lg:pr-16">
-          <h2 id="map-title" className="text-4xl leading-[1.05] text-white sm:text-5xl">
-            Discover Malolos on the map.
-          </h2>
+          <FocusHeading id="map-title" className="text-4xl leading-[1.05] text-white sm:text-5xl">
+            <Words text="Discover Malolos on the map." />
+          </FocusHeading>
           <p className="mt-5 max-w-md text-white/80">
             Barasoain Church, the Cathedral and Casa Real sit within a short walk of each other. Every pin uses verified coordinates.
           </p>
