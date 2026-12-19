@@ -196,5 +196,126 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_ancestral_house_in_Malolos,_Bulacan,_Sep_2025.jpg",
     "attributionRequired": "true"
+  },
+  "barasoain-interior": {
+    "src": "/images/barasoain-interior.jpg",
+    "width": 1600,
+    "height": 1009,
+    "title": "File:Barasoain Church Interior, Malolos, Bulacan, Sep 2025.jpg",
+    "author": "Ralff Nestor Nacor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barasoain_Church_Interior,_Malolos,_Bulacan,_Sep_2025.jpg",
+    "attributionRequired": "true"
+  },
+  "rizal-letter-1889": {
+    "src": "/images/rizal-letter-1889.jpg",
+    "width": 638,
+    "height": 1000,
+    "title": "File:Ang Liham ni Dr. Jose Rizal sa mga Kadalagahan sa Malolos, Bulakan.jpg",
+    "author": "José Rizal",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ang_Liham_ni_Dr._Jose_Rizal_sa_mga_Kadalagahan_sa_Malolos,_Bulakan.jpg",
+    "attributionRequired": "false"
+  },
+  "uitangcoy-santos-house": {
+    "src": "/images/uitangcoy-santos-house.jpg",
+    "width": 1600,
+    "height": 1060,
+    "title": "File:IJVAlbertaUitangcoy1.jpg",
+    "author": "IJVelas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:IJVAlbertaUitangcoy1.jpg",
+    "attributionRequired": "true"
+  },
+  "felipe-calderon": {
+    "src": "/images/felipe-calderon.jpg",
+    "width": 266,
+    "height": 300,
+    "title": "File:Felipe calderon PG.jpg",
+    "author": "Jose N. Sevilla",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Felipe_calderon_PG.jpg",
+    "attributionRequired": "false"
+  },
+  "pedro-paterno": {
+    "src": "/images/pedro-paterno.jpg",
+    "width": 470,
+    "height": 627,
+    "title": "File:Pedro Paterno.jpg",
+    "author": "Anthony R. Tuohy (compiler)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pedro_Paterno.jpg",
+    "attributionRequired": "false"
+  },
+  "apolinario-mabini": {
+    "src": "/images/apolinario-mabini.jpg",
+    "width": 631,
+    "height": 799,
+    "title": "File:Apolinario Mabini.jpg",
+    "author": "Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apolinario_Mabini.jpg",
+    "attributionRequired": "false"
+  },
+  "emilio-aguinaldo": {
+    "src": "/images/emilio-aguinaldo.jpg",
+    "width": 400,
+    "height": 500,
+    "title": "File:General Emilio Aguinaldo.jpg",
+    "author": "Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:General_Emilio_Aguinaldo.jpg",
+    "attributionRequired": "false"
+  },
+  "inipit": {
+    "src": "/images/inipit.jpg",
+    "width": 1920,
+    "height": 1440,
+    "title": "File:05318jfFoods of Bulacan Philippinesfvf 14.jpg",
+    "author": "Judgefloro",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:05318jfFoods_of_Bulacan_Philippinesfvf_14.jpg",
+    "attributionRequired": "false"
+  },
+  "gorgoria": {
+    "src": "/images/gorgoria.jpg",
+    "width": 1920,
+    "height": 2890,
+    "title": "File:Gurgurya.jpg",
+    "author": "Lokalpedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gurgurya.jpg",
+    "attributionRequired": "true"
+  },
+  "pastillas": {
+    "src": "/images/pastillas.jpg",
+    "width": 1920,
+    "height": 2875,
+    "title": "File:Pastillas made from carabao's milk.jpg",
+    "author": "Lokalpedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pastillas_made_from_carabao%27s_milk.jpg",
+    "attributionRequired": "true"
+  },
+  "pastillas-wrappers": {
+    "src": "/images/pastillas-wrappers.jpg",
+    "width": 1920,
+    "height": 1399,
+    "title": "File:Intricate colored paper-cut pastillas wrappers October 4 2026 Handicrafts of Bulacan 01.jpg",
+    "author": "P1898",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Intricate_colored_paper-cut_pastillas_wrappers_October_4_2026_Handicrafts_of_Bulacan_01.jpg",
+    "attributionRequired": "true"
   }
 }

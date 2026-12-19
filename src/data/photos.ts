@@ -26,7 +26,18 @@ const alt: Record<CreditKey, string> = {
   "singkaban-festival-3": "Dancers in green and gold costumes with large headdresses parading down Paseo del Congreso during Singkaban 2025",
   "cojuangco-house": "Two-storey Jose C. Cojuangco ancestral house with a wooden upper floor and red roof behind a garden and iron fence",
   "ancestral-house-pink": "Pink two-storey ancestral house with stone ground floor, wooden doors and small-paned windows in Malolos",
+  "barasoain-interior": "The nave of Barasoain Church today, with wooden pews, white carved pillars and the gilded altar at the far end",
   "museo-republika": "Stone entrance of the Museo ng Republika ng 1899 at the Barasoain Church complex",
+  "rizal-letter-1889": "Pale blue printed cover of José Rizal's letter to the young women of Malolos, dated February 1889",
+  "uitangcoy-santos-house": "Two-storey cream and grey Uitangcoy-Santos House behind a white and red fence on a Malolos street",
+  "felipe-calderon": "Black-and-white oval portrait of Felipe G. Calderón in a dark suit and tie",
+  "pedro-paterno": "Black-and-white oval portrait of Pedro Paterno with a moustache, in a suit and bow tie",
+  "apolinario-mabini": "Black-and-white portrait of Apolinario Mabini in a dark suit, looking to the side",
+  "emilio-aguinaldo": "Sepia photograph of a young Emilio Aguinaldo in a military uniform and cap",
+  inipit: "A slice of inipit: two layers of pale yellow sponge cake with a thin sweet filling",
+  gorgoria: "A glass bowl of fried, sugar-coated gorgoria cookies with ridged sides, on banana leaves",
+  pastillas: "Rolls of pastillas de leche in coloured wrappers, unwrapped pastillas in a basket, and a bottle of carabao's milk on banana leaves",
+  "pastillas-wrappers": "Long, lacy pastillas wrappers hand-cut from coloured paper, displayed at a Bulacan handicrafts show",
 };
 
 function photo(key: CreditKey): Photo {

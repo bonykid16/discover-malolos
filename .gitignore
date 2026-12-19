@@ -44,3 +44,6 @@ next-env.d.ts
 # Locally installed agent skills (third-party, large)
 /.claude/skills/
 /skills-lock.json
+
+# local design captures
+/screenshots/

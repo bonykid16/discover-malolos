@@ -125,15 +125,73 @@
   text-transform: uppercase;
 }
 
+/* Marquee: scrolls by hand by default; animates only when motion is allowed (below). */
+.marquee {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.marquee::-webkit-scrollbar {
+  display: none;
+}
+
 /*
  * Photo motion. Pure CSS; nothing here runs for visitors who ask their
  * device to reduce motion, and browsers without scroll-driven animations
  * simply show everything in place.
  */
+.logo-text {
+  stroke-width: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  /* Hero: a slow push out of the photograph when the page opens. */
-  .motion-settle {
-    animation: settle 18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Hero parallax: the sky lags behind as the page scrolls, so the church seems to come forward. */
+  .parallax-sky {
+    animation: parallax-sky linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  @keyframes parallax-sky {
+    to {
+      transform: translateY(30%);
+    }
+  }
+
+  .marquee {
+    overflow-x: clip;
+  }
+  .marquee-track {
+    animation: marquee 60s linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Header logo draws itself once on page load: the church in line art,
+     then the words written in outline and filled with ink. */
+  .logo-draw .logo-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: logo-line 0.55s ease-out var(--d) forwards;
+  }
+  .logo-draw .logo-text {
+    stroke-width: 0.6;
+    stroke-dasharray: 260;
+    stroke-dashoffset: 260;
+    fill-opacity: 0;
+    animation:
+      logo-line var(--t) ease-in-out var(--d) forwards,
+      logo-ink 0.7s ease-out calc(var(--d) + var(--t) - 0.35s) forwards;
+  }
+
+  /* Hero slideshow: each photograph eases out of a slow zoom while it shows. */
+  .motion-kenburns {
+    animation: kenburns 8s ease-out both;
   }
 
   @supports (animation-timeline: view()) {
@@ -154,9 +212,17 @@
   }
 }
 
-@keyframes settle {
-  from { scale: 1.08; }
-  to { scale: 1; }
+@keyframes logo-line {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes logo-ink {
+  to { fill-opacity: 1; stroke-width: 0; }
+}
+
+@keyframes kenburns {
+  from { scale: 1.1; }
+  to { scale: 1.02; }
 }
 
 @keyframes reveal {

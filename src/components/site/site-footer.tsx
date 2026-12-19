@@ -22,7 +22,7 @@ export async function SiteFooter() {
 
       <div className="container-page relative pt-20">
         <p className="max-w-3xl font-serif text-3xl leading-tight text-white sm:text-4xl lg:text-5xl">
-          Explore our heritage. Discover our city. <span className="italic text-gold">Experience Malolos.</span>
+          Explore our heritage. Discover our city. <span className="text-gold">Experience Malolos.</span>
         </p>
         <div aria-hidden className="mt-10 flex items-center gap-4 text-gold/60">
           <span className="h-px flex-1 bg-current" />

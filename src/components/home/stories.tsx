@@ -13,7 +13,7 @@ const guides: Story[] = [
     kicker: "History",
     title: "To the Young Women of Malolos",
     excerpt:
-      "In 1889 a group of Malolos women asked permission to open a school where they could learn Spanish, and José Rizal wrote them a celebrated letter. Their story opens our history of the town.",
+      "In 1888 a group of Malolos women asked permission to open a school where they could learn Spanish, and José Rizal wrote them a celebrated letter. Their story opens our history of the town.",
     href: "/heritage",
     photo: photos["ancestral-house-pink"],
   },
@@ -81,7 +81,7 @@ export function Stories({ articles }: { articles: Article[] }) {
               imgClassName="transition-transform duration-700 group-hover:scale-[1.02]"
               showCredit
             />
-            <p className="mt-7 font-serif text-base italic text-sepia">{lead.kicker}</p>
+            <p className="mt-7 font-serif text-base text-sepia">{lead.kicker}</p>
             <h3 className="mt-3 text-3xl leading-tight text-teal sm:text-4xl">
               <Link href={lead.href} className="after:absolute after:inset-0 group-hover:text-gold-deep">
                 {lead.title}
@@ -95,7 +95,7 @@ export function Stories({ articles }: { articles: Article[] }) {
               <li key={s.href} className="motion-reveal">
                 <article className="group relative grid grid-cols-[1fr_7rem] items-center gap-5 py-6 sm:grid-cols-[1fr_9rem]">
                   <div>
-                    <p className="font-serif text-sm italic text-sepia">{s.kicker}</p>
+                    <p className="font-serif text-sm text-sepia">{s.kicker}</p>
                     <h3 className="mt-2 text-xl leading-snug text-teal">
                       <Link href={s.href} className="after:absolute after:inset-0 group-hover:text-gold-deep">
                         {s.title}

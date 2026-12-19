@@ -66,7 +66,7 @@ export function SiteHeader() {
       ) : null}
 
       <div className="container-page flex h-full items-center gap-4">
-        <Logo tone={overHero ? "light" : "dark"} onClick={closeAll} />
+        <Logo tone={overHero ? "light" : "dark"} animate onClick={closeAll} />
 
         {/* Desktop navigation */}
         <nav aria-label="Main" className="ml-auto hidden xl:block">
