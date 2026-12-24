@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { Mail, MapPin, Phone } from "lucide-react";
 import { getSiteSettings } from "@/lib/data";
 import { footerNav, site } from "@/lib/site";
-import { HeritageSkyline } from "./heritage-skyline";
 import { Logo } from "./logo";
+
+const columnTitle = "font-sans text-xs font-semibold uppercase tracking-[0.18em] text-teal";
+const link = "inline-flex min-h-9 items-center text-[15px] text-charcoal underline-offset-4 hover:text-teal hover:underline lg:min-h-8";
+const small = "inline-flex min-h-9 items-center hover:text-teal hover:underline lg:min-h-6";
 
 export async function CopyrightYear() {
   "use cache";
@@ -12,114 +14,79 @@ export async function CopyrightYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
-export async function SiteFooter() {
-  const settings = await getSiteSettings();
-  const hasContact = settings.contactEmail || settings.contactPhone || settings.contactAddress;
+/**
+ * The compact footer of every page. With `overScene`, on the homepage, it is frosted glass over the 3D
+ * church: it takes up less than half of a desktop screen, and chapter 6 of the scene is fitted above it.
+ */
+export async function SiteFooter({ overScene = false }: { overScene?: boolean }) {
+  const { contactEmail, contactPhone, contactAddress, socials } = await getSiteSettings();
+  const contacts = [
+    ...(contactEmail ? [{ href: `mailto:${contactEmail}`, label: contactEmail }] : []),
+    ...(contactPhone ? [{ href: `tel:${contactPhone.replace(/\s/g, "")}`, label: contactPhone }] : []),
+    ...socials.map((s) => ({ href: s.url, label: s.label })),
+  ];
 
   return (
-    <footer className="relative mt-auto overflow-hidden bg-teal-deep text-white/80">
-      <HeritageSkyline className="pointer-events-none absolute inset-x-0 bottom-0 h-40 w-full text-white/[0.06]" />
-
-      <div className="container-page relative pt-20">
-        <p className="max-w-3xl font-serif text-3xl leading-tight text-white sm:text-4xl lg:text-5xl">
-          Explore our heritage. Discover our city. <span className="text-gold">Experience Malolos.</span>
-        </p>
-        <div aria-hidden className="mt-10 flex items-center gap-4 text-gold/60">
-          <span className="h-px flex-1 bg-current" />
-          <svg viewBox="0 0 24 24" className="size-4" fill="currentColor">
-            <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" />
-          </svg>
-          <span className="h-px flex-1 bg-current" />
-        </div>
-      </div>
-
-      <div className="container-page relative grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.2fr]">
-        <div className="max-w-sm">
-          <Logo tone="light" />
-          <p className="mt-5 text-sm leading-relaxed text-white/70">{site.description}</p>
-          {settings.socials.length > 0 ? (
-            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Social media">
-              {settings.socials.map((s) => (
-                <li key={s.url}>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-4 text-xs font-medium hover:border-gold hover:text-gold"
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
-
-        {footerNav.map((group) => (
-          <nav key={group.title} aria-label={group.title}>
-            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-gold">{group.title}</h2>
-            <ul className="mt-3">
-              {group.links.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="inline-flex min-h-11 items-center text-sm hover:text-white">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
-
-        <div>
-          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-gold">Get in touch</h2>
-          {hasContact ? (
-            <ul className="mt-4 space-y-3 text-sm">
-              {settings.contactAddress ? (
-                <li className="flex gap-3">
-                  <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
-                  {settings.contactAddress}
-                </li>
-              ) : null}
-              {settings.contactEmail ? (
-                <li className="flex gap-3">
-                  <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
-                  <a href={`mailto:${settings.contactEmail}`} className="hover:text-white">
-                    {settings.contactEmail}
-                  </a>
-                </li>
-              ) : null}
-              {settings.contactPhone ? (
-                <li className="flex gap-3">
-                  <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
-                  <a href={`tel:${settings.contactPhone.replace(/\s/g, "")}`} className="hover:text-white">
-                    {settings.contactPhone}
-                  </a>
-                </li>
-              ) : null}
-            </ul>
-          ) : (
-            <p className="mt-4 text-sm leading-relaxed">
-              Questions, corrections or a place we should feature?{" "}
-              <Link href="/contact" className="font-medium text-gold underline-offset-4 hover:underline">
-                Send us a message
-              </Link>
-              .
+    <footer
+      {...(overScene ? { "data-chapter": 6, "data-closing": true } : {})}
+      className={`relative mt-auto border-t text-charcoal ${
+        overScene ? "border-white/85 bg-cream/72 backdrop-blur-[28px] backdrop-saturate-[1.35]" : "border-line bg-sand"
+      }`}
+    >
+      <div className="container-page pb-4 pt-6 lg:pt-9">
+        <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Logo />
+            <p className="mt-4 hidden max-w-[24ch] font-serif text-2xl leading-snug text-teal sm:block sm:max-w-none lg:max-w-[24ch]">
+              Explore our heritage. Discover our city. Experience Malolos.
             </p>
-          )}
-        </div>
-      </div>
+          </div>
 
-      <div className="relative border-t border-white/10">
-        <div className="container-page flex flex-col gap-4 py-6 text-xs text-white/60 lg:flex-row lg:items-center lg:justify-between">
-          <p className="max-w-2xl leading-relaxed">{site.transparency}</p>
-          <div className="flex flex-wrap items-center gap-x-5">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:col-span-7">
+            {footerNav.map((group, i) => (
+              <nav key={group.title} aria-label={group.title} className={i === 2 ? "col-span-2 sm:col-span-1" : ""}>
+                <h2 className={columnTitle}>{group.title}</h2>
+                {/* On phones the third group runs along one line instead of opening another column. */}
+                <ul className={`mt-1 lg:mt-2 ${i === 2 ? "flex flex-wrap gap-x-6 sm:block" : ""}`}>
+                  {group.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className={link}>
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+        </div>
+
+        {contactAddress || contacts.length ? (
+          <ul className="mt-4 flex flex-wrap items-center gap-x-6">
+            {contactAddress ? <li className="text-[15px]">{contactAddress}</li> : null}
+            {contacts.map((c) => (
+              <li key={c.href}>
+                <a href={c.href} className={link} {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                  {c.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        <div className="mt-4 flex flex-col gap-x-10 gap-y-1 border-t border-teal/20 pt-4 text-[13px] leading-relaxed lg:mt-6 lg:flex-row lg:justify-between">
+          <p className="max-w-[52rem]">
+            {site.transparency}
+            {overScene ? " The 3D church is a simplified illustration drawn from photographs, not a measured model." : null}
+          </p>
+          <div className="flex shrink-0 flex-wrap items-center gap-x-5 lg:self-start">
             <span>
               © <CopyrightYear /> {site.name}
             </span>
-            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white">
+            <Link href="/privacy" className={small}>
               Privacy Policy
             </Link>
-            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-white">
+            <Link href="/terms" className={small}>
               Terms of Use
             </Link>
           </div>

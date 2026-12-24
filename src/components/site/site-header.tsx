@@ -13,8 +13,8 @@ function isActive(pathname: string, item: NavItem) {
   return item.children?.some((c) => pathname === c.href || pathname.startsWith(c.href + "/")) ?? false;
 }
 
-/** `frosted` gives the bar thick see-through glass, for pages with a picture moving behind it. */
-export function SiteHeader({ frosted = false }: { frosted?: boolean }) {
+/** The frosted glass bar of every page. `classic` is the solid bar of version 1, shown only on /v1. */
+export function SiteHeader({ classic = false }: { classic?: boolean }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -54,7 +54,7 @@ export function SiteHeader({ frosted = false }: { frosted?: boolean }) {
   }
 
   // Only the version 1 homepage opens with a dark photograph under the bar.
-  const overHero = pathname === "/v1" && !scrolled && !mobileOpen && !searchOpen;
+  const overHero = classic && !scrolled && !mobileOpen && !searchOpen;
 
   return (
     <header
@@ -62,9 +62,12 @@ export function SiteHeader({ frosted = false }: { frosted?: boolean }) {
       className={`sticky top-0 z-50 h-20 transition-[background-color,box-shadow] duration-300 ${
         overHero
           ? "bg-transparent"
-          : frosted
-            ? "border-b border-white/80 bg-cream/64 shadow-[0_8px_30px_-18px_rgba(23,54,58,.35)] backdrop-blur-[28px] backdrop-saturate-[1.35]"
-            : "bg-cream/95 shadow-[0_1px_0_var(--color-line)] backdrop-blur"
+          : classic
+            ? "bg-cream/95 shadow-[0_1px_0_var(--color-line)] backdrop-blur"
+            : `border-b border-white/80 shadow-[0_8px_30px_-18px_rgba(23,54,58,.35)] backdrop-blur-[28px] backdrop-saturate-[1.35] ${
+                // Dark photographs pass under the bar on the inner pages, so the glass is thicker there to keep the menu readable.
+                pathname === "/" ? "bg-cream/64" : "bg-cream/82"
+              }`
       }`}
     >
       {overHero ? (

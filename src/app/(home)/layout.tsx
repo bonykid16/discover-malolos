@@ -1,7 +1,7 @@
-import { GlassFooter } from "@/components/world/glass-footer";
+import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 
-/** The homepage has frosted glass bars, because the 3D scene moves behind them; the other pages use (site)/layout. */
+/** The 3D homepage. Its footer is see-through, because the scene stands behind it. */
 export default function HomeLayout({ children }: LayoutProps<"/">) {
   return (
     <>
@@ -11,11 +11,11 @@ export default function HomeLayout({ children }: LayoutProps<"/">) {
       >
         Skip to content
       </a>
-      <SiteHeader frosted />
+      <SiteHeader />
       <main id="main" className="flex-1">
         {children}
       </main>
-      <GlassFooter />
+      <SiteFooter overScene />
     </>
   );
 }
