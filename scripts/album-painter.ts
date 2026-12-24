@@ -173,3 +173,52 @@ async function paintSpread(page: Page, i: number, serif: string, single: boolean
   const drawn = await paint(false);
   return { drawn, real: await paint(true) };
 }
+
+/** The closed book's cloth cover, corners and all, as one picture. `strokes` are the lines of the site's church mark. */
+function paintCover(strokes: string[], years: string, serif: string, sans: string): string {
+  const [w, h] = [1212, 1372];
+  const canvas = Object.assign(document.createElement("canvas"), { width: w, height: h });
+  const g = canvas.getContext("2d")!;
+  g.beginPath();
+  g.roundRect(0, 0, w, h, [12, 33, 33, 12]);
+  g.clip();
+  g.fillStyle = "#17363a";
+  g.fillRect(0, 0, w, h);
+  // The weave of the cloth.
+  g.fillStyle = "rgba(255,255,255,.035)";
+  for (let y = 0; y < h; y += 7) g.fillRect(0, y, w, 2.4);
+  g.fillStyle = "rgba(0,0,0,.07)";
+  for (let x = 0; x < w; x += 7) g.fillRect(x, 0, 2.4, h);
+  // The spine, and the groove the cover folds along.
+  const spine = g.createLinearGradient(0, 0, w * 0.07, 0);
+  for (const [at, colour] of [[0, "rgba(0,0,0,.34)"], [0.38, "rgba(255,255,255,.09)"], [0.88, "rgba(0,0,0,.3)"], [1, "rgba(255,255,255,.06)"]] as const) spine.addColorStop(at, colour);
+  g.fillStyle = spine;
+  g.fillRect(0, 0, w * 0.07, h);
+  // Gold stamping.
+  g.strokeStyle = "rgba(232,184,79,.7)";
+  g.lineWidth = 2.4;
+  g.beginPath();
+  g.roundRect(w * 0.12, h * 0.045, w * 0.825, h * 0.91, 14);
+  g.stroke();
+  const middle = w * 0.53;
+  g.save();
+  const k = (w * 0.3) / 56;
+  g.translate(middle - 28 * k, h * 0.3 - 4 * k);
+  g.scale(k, k);
+  g.strokeStyle = "#e8b84f";
+  g.lineWidth = 1;
+  g.lineCap = g.lineJoin = "round";
+  for (const d of strokes) g.stroke(new Path2D(d));
+  g.beginPath();
+  g.arc(33, 22, 2.6, 0, Math.PI * 2);
+  g.stroke();
+  g.restore();
+  g.fillStyle = "#e8b84f";
+  g.textAlign = "center";
+  g.font = `400 118px ${serif}`;
+  g.fillText("Malolos", middle, h * 0.63);
+  g.globalAlpha = 0.9;
+  g.font = `400 34px ${sans}`;
+  g.fillText(years, middle, h * 0.69);
+  return canvas.toDataURL("image/webp", 0.9);
+}

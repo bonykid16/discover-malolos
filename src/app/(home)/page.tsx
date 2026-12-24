@@ -1,17 +1,12 @@
 import Link from "next/link";
-import { OldAlbum, type AlbumPage } from "@/components/world/old-album";
 import { RingBells, ScrollWorld } from "@/components/world/scroll-world";
+import { TownLife } from "@/components/world/town-life";
 import { FocusHeading, Words } from "@/components/ui/focus-heading";
 import { Photo } from "@/components/ui/photo";
-import album from "@/data/album.json";
 import { photos } from "@/data/photos";
-import sketches from "@/data/sketches.json";
 import { getDestinations } from "@/lib/data";
 
 const ROUTE = ["barasoain-church", "casa-real-shrine", "malolos-cathedral"];
-
-/** The page pictures are painted ahead of time by scripts/build-album.mjs; run it again after changing album.json. */
-const book: AlbumPage[] = album.map((p) => ({ ...p, photo: photos[p.key as keyof typeof photos], drawn: p.key in sketches }));
 
 /* See-through card: the 3D scene shows softly through it, blurred enough to keep the text easy to read. */
 const glass = "rounded-2xl border border-white/70 bg-cream/65 backdrop-blur-md backdrop-saturate-125";
@@ -136,15 +131,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* The scene behind goes out of focus while the book is open. */}
-      <section data-focus aria-labelledby="book-title" className="relative h-[165svh] [@media(max-height:639px)]:h-auto [@media(max-height:639px)]:py-24">
-        <div className="sticky top-20 flex h-[calc(100svh-5rem)] flex-col items-center justify-center overflow-x-clip px-4 [@media(max-height:639px)]:static [@media(max-height:639px)]:h-auto">
-          <h2 id="book-title" className="mb-5 text-center text-3xl leading-[1.05] text-teal sm:text-4xl">
-            Malolos, from old photographs.
-          </h2>
-          <OldAlbum pages={book} />
-        </div>
-      </section>
+      <TownLife />
 
       <section data-chapter={5} aria-labelledby="end-title" className="relative h-[100svh] min-h-[640px]">
         <div className="container-page pt-24">

@@ -53,6 +53,19 @@ try {
   await new Promise((r) => setTimeout(r, 4000));
 
   mkdirSync("public/images/album", { recursive: true });
+  const strokes = [...readFileSync("src/components/site/logo.tsx", "utf8").split("MARK_STROKES = [")[1].split("];")[0].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  const years = pages.map((p) => +p.year.match(/\d{4}/)[0]);
+  const cover = await send("Runtime.evaluate", {
+    awaitPromise: true,
+    returnByValue: true,
+    expression: `(async () => { ${painter}
+      const [serif, sans] = ["--font-playfair", "--font-inter"].map((v) => getComputedStyle(document.body).getPropertyValue(v));
+      if (!serif || !sans) throw new Error("The site's fonts are not on the page");
+      await Promise.all([serif, sans].map((f) => document.fonts.load("400 40px " + f)));
+      return paintCover(${JSON.stringify(strokes)}, "${Math.min(...years)} to ${Math.max(...years)}", serif, sans); })()`,
+  });
+  if (cover.result.exceptionDetails) throw new Error(cover.result.exceptionDetails.exception?.description ?? "The cover could not be painted");
+  writeFileSync("public/images/album/cover.webp", Buffer.from(cover.result.result.value.split(",")[1], "base64"));
   for (const [i, page] of pages.entries()) {
     for (const narrow of [false, true]) {
       const { result } = await send("Runtime.evaluate", {

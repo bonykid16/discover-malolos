@@ -1,7 +1,8 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Search } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import Image from "next/image";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Photo } from "@/lib/types";
 import { openBook, type Book } from "./page-turn";
 
@@ -23,9 +24,21 @@ const pictures = (key: string, narrow: boolean) => {
 };
 
 const ZOOM = 1.7;
+/** How long the cover takes to swing open or shut, in milliseconds. */
+const COVER_TIME = 1000;
+const swing = "transition-transform duration-1000 ease-[cubic-bezier(.45,.05,.2,1)] motion-reduce:transition-none";
+/** The shadow only reaches to the left while the cover is over there. */
+const spread = (shut: boolean) => `transition-transform duration-500 motion-reduce:transition-none ${shut ? "ease-in" : "delay-500 ease-out"}`;
+const cloth = "bg-teal bg-[repeating-linear-gradient(0deg,rgba(255,255,255,.035)_0_1px,transparent_1px_3px),repeating-linear-gradient(90deg,rgba(0,0,0,.07)_0_1px,transparent_1px_3px)]";
+const block = "bg-[#faf6ec] shadow-[0_2px_0_#e4dac4,0_4px_0_#cfc2a6,0_6px_0_#e4dac4,0_8px_0_#b9a989]";
+/** One half of a spread, as a background. */
+const half = (url: string | undefined, side: "left" | "right") => (url ? { backgroundImage: `url(${url})`, backgroundSize: "200% 100%", backgroundPosition: `${side} center` } : undefined);
 const round = "inline-flex size-12 items-center justify-center rounded-full border border-teal/25 bg-cream text-teal transition-colors hover:bg-teal hover:text-white disabled:opacity-40";
 
-/** A sketchbook drawn from old photographs. Drag, tap or use the buttons to turn a page; the glass shows the photograph beneath. */
+/**
+ * A sketchbook drawn from old photographs. It lies closed, which costs almost nothing while the page scrolls, and only
+ * a click opens it. Then drag, tap or use the buttons to turn a page; the glass shows the photograph beneath.
+ */
 export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const bookRef = useRef<HTMLDivElement>(null);
@@ -35,100 +48,97 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
   const showing = useRef(0);
   const redraw = useRef(() => {});
   const [index, setIndex] = useState(0);
-  const [spreads, setSpreads] = useState<{ drawn: string; real: string }[]>([]);
+  const [narrow, setNarrow] = useState<boolean | null>(null); // unknown until the book is near
+  const [phase, setPhase] = useState<"closed" | "opening" | "open" | "closing">("closed");
+  const [bookmark, setBookmark] = useState(0); // the spread the cover opens on
+  const spreads = useMemo(() => (narrow === null ? [] : pages.map((p) => pictures(p.key, narrow))), [pages, narrow]);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const openRef = useRef<HTMLButtonElement>(null);
   const [glass, setGlass] = useState(false);
   const shove = useRef<(dir: 1 | -1 | 0) => void>(() => {});
 
+  // The first picture is fetched when the book is near; the others wait until it is opened.
   useEffect(() => {
-    const frame = frameRef.current!;
-    const narrow = window.matchMedia("(max-width: 767px)");
-    let run = 0;
-    let riffled = false;
-    let opening = false;
-    let seen: IntersectionObserver | undefined;
-    let rest = 0;
-    let stopWaiting = () => {};
-
-    const build = async () => {
-      const mine = ++run;
-      const made = pages.map((p) => pictures(p.key, narrow.matches));
-      // Decoded off the main thread, before the book is needed.
-      await Promise.all(
-        made.map((m) => {
-          const img = new Image();
-          img.src = m.drawn;
-          return img.decode();
-        }),
-      );
-      if (mine !== run) return;
-      book.current?.dispose();
-      setSpreads(made);
-      setIndex(0);
-      book.current = openBook(bookRef.current!, made.map((m) => m.drawn), {
-        reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-        onTurn: setIndex,
-        onMoving: (dir) => {
-          shove.current(dir);
-          // The glass is laid on the book once the riffle is over.
-          if (dir === 0 && opening) {
-            opening = false;
-            setGlass(true);
-          }
-        },
-      });
-      if (narrow.matches || !matchMedia("(pointer: fine)").matches) return;
-      if (riffled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setGlass(true);
-      // The first time the book is in view and the page has stopped scrolling, it riffles through its pages.
-      let inView = false;
-      const wait = () => {
-        clearTimeout(rest);
-        if (!inView) return;
-        rest = window.setTimeout(() => {
-          riffled = opening = true;
-          stopWaiting();
-          book.current?.riffle();
-        }, 260);
-      };
-      stopWaiting = () => {
-        clearTimeout(rest);
-        seen?.disconnect();
-        removeEventListener("scroll", wait);
-      };
-      seen = new IntersectionObserver(
-        ([e]) => {
-          inView = e.isIntersecting;
-          wait();
-        },
-        { threshold: 0.85 },
-      );
-      seen.observe(bookRef.current!);
-      addEventListener("scroll", wait, { passive: true });
-    };
-    const start = () => {
-      stopWaiting();
-      void build().catch((err) => console.warn("The album could not be opened.", err));
-    };
-
-    // The pictures are fetched well before the album is reached.
+    const query = window.matchMedia("(max-width: 767px)");
+    const measure = () => setNarrow(query.matches);
     const near = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
         near.disconnect();
-        start();
-        narrow.addEventListener("change", start);
+        measure();
+        query.addEventListener("change", measure);
       },
-      { rootMargin: "2400px" },
+      { rootMargin: "1600px" },
     );
-    near.observe(frame);
+    near.observe(frameRef.current!);
     return () => {
-      run++;
       near.disconnect();
-      stopWaiting();
-      narrow.removeEventListener("change", start);
+      query.removeEventListener("change", measure);
+    };
+  }, []);
+
+  // While the cover swings, the pages are decoded off the main thread.
+  useEffect(() => {
+    if (phase !== "opening" && phase !== "closing") return;
+    let left = false;
+    const time = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : COVER_TIME;
+    const swung = new Promise((done) => setTimeout(done, time));
+    const decoded =
+      phase === "closing"
+        ? null
+        : Promise.all(
+            spreads.map((s) => {
+              const img = new window.Image();
+              img.src = s.drawn;
+              return img.decode();
+            }),
+          ).catch((err) => console.warn("A page of the album could not be loaded.", err));
+    void Promise.all([swung, decoded]).then(() => {
+      if (left) return;
+      setPhase(phase === "opening" ? "open" : "closed");
+      // Where there is room for it, the glass is laid on the open book.
+      if (phase === "opening" && matchMedia("(pointer: fine)").matches && !matchMedia("(max-width: 767px)").matches) setGlass(true);
+    });
+    return () => {
+      left = true;
+    };
+  }, [phase, spreads]);
+
+  // Once open, the turning pages take the place of the still ones.
+  useEffect(() => {
+    if (phase !== "open") return;
+    book.current = openBook(bookRef.current!, spreads.map((s) => s.drawn), {
+      start: showing.current,
+      reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      onTurn: setIndex,
+      onMoving: (dir) => shove.current(dir),
+    });
+    return () => {
       book.current?.dispose();
       book.current = null;
     };
-  }, [pages]);
+  }, [phase, spreads]);
+
+  // The buttons under the book change with it, so keyboard focus is passed on to the new ones.
+  const passFocus = useRef(false);
+  useEffect(() => {
+    if (!passFocus.current || (phase !== "open" && phase !== "closed")) return;
+    passFocus.current = false;
+    (phase === "open" ? nextRef : openRef).current?.focus({ preventScroll: true });
+  }, [phase]);
+
+  const open = () => {
+    if (phase !== "closed" || !spreads.length) return;
+    passFocus.current = true;
+    setPhase("opening");
+  };
+  const close = () => {
+    if (phase !== "open") return;
+    passFocus.current = true;
+    setGlass(false);
+    setBookmark(showing.current);
+    setPhase("closing");
+  };
 
   // The book leans a little towards the cursor, as if it were being looked at from there.
   useEffect(() => {
@@ -261,36 +271,64 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
   }, [index]);
 
   const page = pages[index];
-  const ready = spreads.length > 0;
+  const ready = phase === "open";
+  const shut = phase === "closed" || phase === "closing";
+  const still = spreads[bookmark]?.drawn;
   return (
     <div
       ref={frameRef}
       // As wide as the page allows while the book and its caption still fit the height of the screen.
-      className="w-full select-none md:w-[min(100%,72rem,calc((100svh-18rem)*1.76))] [@media(max-height:639px)]:!w-full"
+      className="w-full select-none md:w-[min(100%,72rem,calc((100svh-22rem)*1.76))] [@media(max-height:639px)]:!w-full"
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") book.current?.step(1);
         else if (e.key === "ArrowLeft") book.current?.step(-1);
       }}
     >
-      {/* Sideways smear for the fast flips of the riffle. */}
-      <svg aria-hidden className="absolute size-0">
-        <filter id="album-smear" x="-5%" width="110%" y="0" height="100%">
-          <feGaussianBlur stdDeviation="14 0" />
-        </filter>
-      </svg>
       {/* On phones the book is twice as wide as the screen, so its right-hand page fills the view. */}
       <div className="relative z-10 max-md:-mx-4 max-md:overflow-x-clip max-md:px-3 max-md:pb-8 max-md:pt-4">
         <div className="relative [perspective-origin:50%_46%] [perspective:1750px] max-md:left-[-100%] max-md:w-[200%]" style={{ aspectRatio: "2400 / 1360" }}>
           <div ref={tiltRef} className="absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
-            {/* The book rests on a surface: soft pools of shadow that ease off while a leaf is in the air. */}
-            <div aria-hidden className="absolute inset-x-[-1%] -bottom-[9%] top-[30%] rounded-[50%] bg-[rgba(58,44,26,.42)] opacity-[calc(1-var(--shade,0)*.42)] blur-2xl will-change-[opacity]" />
-            <div aria-hidden className="absolute inset-x-[1%] -bottom-[3.5%] top-[70%] rounded-2xl bg-[rgba(44,32,14,.5)] opacity-[calc(1-var(--shade,0)*.5)] blur-md will-change-[opacity]" />
-            <div className="absolute inset-0 rounded-[14px] bg-[#faf6ec] shadow-[0_2px_0_#e4dac4,0_4px_0_#cfc2a6,0_6px_0_#e4dac4,0_8px_0_#b9a989]" />
-            <div
-              ref={bookRef}
-              className={`absolute inset-0 cursor-grab touch-pan-y select-none transition-opacity duration-700 active:cursor-grabbing ${ready ? "opacity-100" : "opacity-0"}`}
-              style={{ transformStyle: "preserve-3d" }}
-            />
+            {/* Closed, the book is one page wide: on wide screens it lies in the middle and slides over as it opens. */}
+            <div className={`absolute inset-0 ${swing} ${shut ? "md:-translate-x-1/4" : ""}`} style={{ transformStyle: "preserve-3d" }}>
+              {/* The book rests on a surface: soft pools of shadow that ease off while a leaf is in the air. */}
+              <div aria-hidden className={`absolute inset-x-[-1%] -bottom-[9%] top-[30%] origin-right ${spread(shut)} ${shut ? "scale-x-[.51]" : ""}`}>
+                <div className="size-full rounded-[50%] bg-[rgba(58,44,26,.42)] opacity-[calc(1-var(--shade,0)*.42)] blur-2xl will-change-[opacity]" />
+              </div>
+              <div aria-hidden className={`absolute inset-x-[1%] -bottom-[3.5%] top-[70%] origin-right ${spread(shut)} ${shut ? "scale-x-50" : ""}`}>
+                <div className="size-full rounded-2xl bg-[rgba(44,32,14,.5)] opacity-[calc(1-var(--shade,0)*.5)] blur-md will-change-[opacity]" />
+              </div>
+              {/* The back board, the block of pages and the page the book opens on. */}
+              <div aria-hidden className={`absolute -bottom-[15px] -right-[7px] -top-[6px] left-1/2 rounded-r-[14px] ${cloth}`} />
+              <div aria-hidden className={`absolute inset-y-0 left-1/2 right-0 rounded-r-[14px] ${block}`} style={half(still, "right")} />
+              {/* The front cover turns on the spine. Its inside carries the left-hand page. */}
+              <div
+                className={`group absolute inset-y-0 left-1/2 right-0 origin-left ${swing} ${
+                  shut ? "cursor-pointer [transform:translateZ(1px)] hover:[transform:translateZ(1px)_rotateY(-9deg)]" : "pointer-events-none [transform:translateZ(1px)_rotateY(-180deg)]"
+                }`}
+                style={{ transformStyle: "preserve-3d" }}
+                onClick={open}
+              >
+                {/* One finished picture, corners included: drawn here, it made the page stumble as it scrolled into view. */}
+                <Image
+                  src="/images/album/cover.webp"
+                  alt=""
+                  width={1212}
+                  height={1372}
+                  unoptimized
+                  draggable={false}
+                  className="absolute -top-[6px] left-0 h-[calc(100%+12px)] w-[calc(100%+7px)] max-w-none [backface-visibility:hidden]"
+                />
+                <div aria-hidden className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+                  <div className={`absolute -bottom-[15px] -left-[7px] -top-[6px] right-0 rounded-l-[14px] ${cloth}`} />
+                  <div className={`absolute inset-0 rounded-l-[14px] ${block}`} style={half(still, "left")} />
+                </div>
+              </div>
+              <div
+                ref={bookRef}
+                className={`absolute inset-0 touch-pan-y select-none ${ready ? "cursor-grab active:cursor-grabbing" : "pointer-events-none"}`}
+                style={{ transformStyle: "preserve-3d", transform: "translateZ(2px)" }}
+              />
+            </div>
           </div>
           {glass && ready ? (
             <div ref={loupeRef} aria-hidden className="absolute left-0 top-0 z-20 cursor-grab touch-none active:cursor-grabbing">
@@ -304,29 +342,40 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
       </div>
 
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3 max-md:mt-0">
-        <button type="button" className={round} aria-label="Previous page" disabled={!ready} onClick={() => book.current?.step(-1)}>
-          <ChevronLeft aria-hidden className="size-5" />
-        </button>
-        <span className="min-w-14 text-center text-sm tabular-nums text-charcoal">
-          {index + 1} of {pages.length}
-        </span>
-        <button type="button" className={round} aria-label="Next page" disabled={!ready} onClick={() => book.current?.step(1)}>
-          <ChevronRight aria-hidden className="size-5" />
-        </button>
-        <button
-          type="button"
-          aria-pressed={glass}
-          disabled={!ready}
-          onClick={() => setGlass((g) => !g)}
-          className="inline-flex min-h-12 items-center gap-2 rounded-full border border-teal/25 bg-cream px-5 text-sm font-semibold text-teal transition-colors hover:bg-teal hover:text-white disabled:opacity-40 aria-pressed:bg-teal aria-pressed:text-white"
-        >
-          <Search aria-hidden className="size-4" />
-          See the photograph
-        </button>
+        {phase === "closed" ? (
+          <button ref={openRef} type="button" disabled={!spreads.length} onClick={open} className="inline-flex min-h-12 items-center rounded-full bg-teal px-6 text-sm font-semibold text-white transition-colors hover:bg-teal-soft">
+            Open the book
+          </button>
+        ) : (
+          <>
+            <button type="button" className={round} aria-label="Previous page" disabled={!ready} onClick={() => book.current?.step(-1)}>
+              <ChevronLeft aria-hidden className="size-5" />
+            </button>
+            <span className="min-w-14 text-center text-sm tabular-nums text-charcoal">
+              {index + 1} of {pages.length}
+            </span>
+            <button ref={nextRef} type="button" className={round} aria-label="Next page" disabled={!ready} onClick={() => book.current?.step(1)}>
+              <ChevronRight aria-hidden className="size-5" />
+            </button>
+            <button
+              type="button"
+              aria-pressed={glass}
+              disabled={!ready}
+              onClick={() => setGlass((g) => !g)}
+              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-teal/25 bg-cream px-5 text-sm font-semibold text-teal transition-colors hover:bg-teal hover:text-white disabled:opacity-40 aria-pressed:bg-teal aria-pressed:text-white"
+            >
+              <Search aria-hidden className="size-4" />
+              See the photograph
+            </button>
+            <button type="button" className={round} aria-label="Close the book" disabled={!ready} onClick={close}>
+              <X aria-hidden className="size-5" />
+            </button>
+          </>
+        )}
       </div>
 
       {/* The painted words again as real text, for screen readers, and where the photograph comes from. */}
-      <div aria-live="polite" className="relative left-1/2 mt-4 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 text-center text-sm leading-relaxed text-charcoal">
+      <div aria-live="polite" className={`relative left-1/2 mt-4 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 text-center text-sm leading-relaxed text-charcoal ${ready ? "" : "invisible"}`}>
         <p className="sr-only">
           {page.title}, {page.year}. {page.text} {page.photo.alt}
         </p>

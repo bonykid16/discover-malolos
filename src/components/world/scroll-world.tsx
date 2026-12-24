@@ -36,7 +36,6 @@ export function RingBells() {
 export function ScrollWorld() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const veilRef = useRef<HTMLDivElement>(null);
-  const blurRef = useRef<HTMLCanvasElement>(null);
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
 
   useEffect(() => {
@@ -50,51 +49,6 @@ export function ScrollWorld() {
     return () => {
       removeEventListener(RING, play);
       bell.pause();
-    };
-  }, []);
-
-  // While a `data-focus` section fills the screen, whatever is behind it goes out of focus. The blur is a tiny
-  // copy of the scene stretched over the screen, which costs almost nothing; a live CSS blur stutters.
-  const blurring = useRef(false);
-  const copied = useRef(false);
-  const focused = useRef(false);
-  const onFocus = useRef<() => void>(() => {});
-  const copyBlurred = () => {
-    const [from, to] = [canvasRef.current, blurRef.current];
-    const g = blurring.current && from?.width ? to?.getContext("2d") : null;
-    if (!g || !from || !to) return;
-    g.filter = "blur(7px)";
-    g.drawImage(from, -10, -10, to.width + 20, to.height + 20);
-    g.filter = "none";
-    g.fillStyle = "rgba(250,247,240,.45)";
-    g.fillRect(0, 0, to.width, to.height);
-    // Behind the full blur the scene can rest, once there is a copy of it to show.
-    if (!copied.current) {
-      copied.current = true;
-      if (focused.current) setTimeout(() => onFocus.current());
-    }
-  };
-  useEffect(() => {
-    const onScroll = () => {
-      const r = document.querySelector("[data-focus]")?.getBoundingClientRect();
-      const blur = blurRef.current;
-      if (!r || !blur) return;
-      const f = Math.min(1, Math.max(0, Math.min(innerHeight * 1.05 - r.top, r.bottom - innerHeight * 0.15) / (innerHeight * 0.35)));
-      blurring.current = f > 0;
-      if (f === 0) copied.current = false;
-      blur.style.opacity = String(f);
-      blur.style.visibility = f > 0 ? "visible" : "hidden";
-      if (f === 1 !== focused.current) {
-        focused.current = f === 1;
-        onFocus.current();
-      }
-    };
-    onScroll();
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
-    return () => {
-      removeEventListener("scroll", onScroll);
-      removeEventListener("resize", onScroll);
     };
   }, []);
 
@@ -116,7 +70,6 @@ export function ScrollWorld() {
           signal: stop.signal,
           onBuilt: (share) => report(0.08 + share * 0.84),
           onFrame: () => {
-            copyBlurred();
             if (drawn) return;
             drawn = true;
             requestAnimationFrame(() => {
@@ -166,9 +119,7 @@ export function ScrollWorld() {
         const onClick = (e: MouseEvent) => {
           if (onScene(e) && w.overBells(...point(e as PointerEvent))) dispatchEvent(new Event(RING));
         };
-        // Nothing needs drawing behind the full blur, which also keeps the page turn smooth.
-        const onVisible = () => w.setRunning(!document.hidden && !(focused.current && copied.current));
-        onFocus.current = onVisible;
+        const onVisible = () => w.setRunning(!document.hidden);
 
         const observer = new ResizeObserver(refresh);
         observer.observe(document.body);
@@ -179,7 +130,6 @@ export function ScrollWorld() {
         addEventListener(RING, ring);
         document.addEventListener("visibilitychange", onVisible);
         cleanups.push(() => {
-          onFocus.current = () => {};
           observer.disconnect();
           removeEventListener("scroll", onScroll);
           removeEventListener("resize", refresh);
@@ -212,7 +162,6 @@ export function ScrollWorld() {
       {state === "failed" ? <Image src={photo.src} alt="" fill sizes="100vw" className="object-cover opacity-25" /> : null}
       <canvas ref={canvasRef} className={`h-full w-full transition-opacity duration-1000 ${state === "ready" ? "opacity-100" : "opacity-0"}`} />
       <div ref={veilRef} className="absolute inset-0 bg-cream opacity-0" />
-      <canvas ref={blurRef} width={320} height={200} className="invisible absolute inset-0 h-full w-full opacity-0 will-change-[opacity]" />
     </div>
   );
 }

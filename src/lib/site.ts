@@ -31,6 +31,7 @@ export const mainNav: NavItem[] = [
   },
   { label: "Things to Do", href: "/things-to-do" },
   { label: "Events", href: "/events" },
+  { label: "Old Photographs", href: "/old-photographs" },
   { label: "About Malolos", href: "/about" },
   { label: "Directory", href: "/businesses" },
 ];
@@ -52,6 +53,7 @@ export const footerNav = [
       { label: "Events & Festivals", href: "/events" },
       { label: "Business Directory", href: "/businesses" },
       { label: "Photo Gallery", href: "/gallery" },
+      { label: "Old Photographs", href: "/old-photographs" },
       { label: "City Stories", href: "/articles" },
     ],
   },
