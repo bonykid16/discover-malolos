@@ -1,0 +1,6 @@
+{
+  "congress-1898": { "src": "/images/sketch/congress-1898.jpg", "crop": [0.0, 0.01, 1.0, 0.97], "width": 2200, "height": 1347 },
+  "congress-1898-hall": { "src": "/images/sketch/congress-1898-hall.jpg", "crop": [0.0, 0.01, 1.0, 0.97], "width": 2200, "height": 1375 },
+  "taking-of-malolos-1899": { "src": "/images/sketch/taking-of-malolos-1899.jpg", "crop": [0.0, 0.05, 1.0, 0.82], "width": 2200, "height": 1191 },
+  "aguinaldo-delegates-1929": { "src": "/images/sketch/aguinaldo-delegates-1929.jpg", "crop": [0.12, 0.28, 0.80, 0.66], "width": 2200, "height": 1428 }
+}

@@ -6,7 +6,7 @@ import { footerNav, site } from "@/lib/site";
 import { HeritageSkyline } from "./heritage-skyline";
 import { Logo } from "./logo";
 
-async function CopyrightYear() {
+export async function CopyrightYear() {
   "use cache";
   cacheLife("days");
   return <>{new Date().getFullYear()}</>;

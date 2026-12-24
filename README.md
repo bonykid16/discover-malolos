@@ -68,12 +68,15 @@ npx tsc --noEmit
 
 ```
 src/
-  app/(site)/        public pages
-  components/home/   homepage sections (hero, then-and-now, people, food, map…)
+  app/(home)/        homepage, version 2 (3D)
+  app/(site)/        public pages; version 1 of the homepage is at /v1
+  components/home/   version 1 homepage sections (hero, then-and-now, people, food, map…)
+  components/world/  version 2 homepage: the 3D church, flags and sketchbook
   components/ui/     shared pieces such as the Photo component
   data/              sample content, photo alt text and credits
   lib/               data access, SEO helpers, types
 public/images/       optimised, licensed photos
+scripts/             tools that draw the sketchbook pages
 docs/                case study and screenshots
 ```
 

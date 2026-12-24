@@ -28,6 +28,7 @@ const alt: Record<CreditKey, string> = {
   "ancestral-house-pink": "Pink two-storey ancestral house with stone ground floor, wooden doors and small-paned windows in Malolos",
   "barasoain-interior": "The nave of Barasoain Church today, with wooden pews, white carved pillars and the gilded altar at the far end",
   "museo-republika": "Stone entrance of the Museo ng Republika ng 1899 at the Barasoain Church complex",
+  "taking-of-malolos-1899": "Black-and-white photograph of American soldiers with rifles and packs standing in a wide street in Malolos, with trees, tiled-roof houses and an American flag behind them",
   "rizal-letter-1889": "Pale blue printed cover of José Rizal's letter to the young women of Malolos, dated February 1889",
   "uitangcoy-santos-house": "Two-storey cream and grey Uitangcoy-Santos House behind a white and red fence on a Malolos street",
   "felipe-calderon": "Black-and-white oval portrait of Felipe G. Calderón in a dark suit and tie",
