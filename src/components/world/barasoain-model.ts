@@ -83,6 +83,14 @@ function archRing(rIn: number, rOut: number, depth: number, legs = 0) {
   return extrude(s, depth);
 }
 
+/** A plate with softened edges and its back at z = 0. The picture on its face covers `area` (x, y, width, height). */
+function slab(s: THREE.Shape, depth: number, bevel: number, [x, y, w, h]: [number, number, number, number]) {
+  const g = new THREE.ExtrudeGeometry(s, { depth: depth - bevel, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 2, curveSegments: 24 });
+  const [p, uv] = [g.attributes.position, g.attributes.uv];
+  for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) - x) / w, (p.getY(i) - y) / h);
+  return g;
+}
+
 function ring(rIn: number, rOut: number, depth: number) {
   const s = new THREE.Shape();
   s.absarc(0, 0, rOut, 0, Math.PI * 2, false);
@@ -581,9 +589,55 @@ export function buildChurch(): Church {
     leaf(1, 2.6, -1).position.set(s * 6.7 + 1, 0.03, -0.75);
   }
 
-  const plaque = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.12), new THREE.MeshStandardMaterial({ map: tex.plaqueTexture(), roughness: 0.9 }));
-  plaque.position.set(0, 15.65, 0.02);
+  // The builders' stone: a block of its own, standing proud of the masonry.
+  const { PLAQUE, MARKER } = tex;
+  const block = new THREE.Shape();
+  block.moveTo(-PLAQUE.w / 2, -PLAQUE.h / 2);
+  for (const [x, y] of [[1, -1], [1, 1], [-1, 1]]) block.lineTo((x * PLAQUE.w) / 2, (y * PLAQUE.h) / 2);
+  const cut = tex.plaqueTexture();
+  const plaque = new THREE.Mesh(slab(block, 0.2, 0.03, [-PLAQUE.w / 2, -PLAQUE.h / 2, PLAQUE.w, PLAQUE.h]), [
+    new THREE.MeshStandardMaterial({ map: cut.map, bumpMap: cut.bump, bumpScale: 5, roughness: 0.95 }),
+    new THREE.MeshStandardMaterial({ color: 0xcbc3b3, roughness: 1 }),
+  ]);
+  plaque.position.set(0, 15.6, 0);
+  plaque.castShadow = plaque.receiveShadow = true;
   group.add(plaque);
+
+  // The 1940 historical marker, on the foot of the fluted pilaster to the left of the main door.
+  const [mx, my] = [MARKER.w / 2, MARKER.h / 2];
+  const casting = new THREE.Shape();
+  casting.moveTo(-mx, -my);
+  const tab: [number, number][] = [
+    [0.2, -my], [0.17, -my - 0.06], [0.135, MARKER.bottom], // the tab with the year; mirrored below
+  ];
+  [...tab].forEach(([x, y]) => casting.lineTo(-x, y));
+  [...tab].reverse().forEach(([x, y]) => casting.lineTo(x, y));
+  // Square ears at the corners, narrower sides, and shoulders sweeping up to the oval.
+  for (const [x, y] of [[mx, -my], [mx, -my + 0.13], [mx - 0.035, -my + 0.13], [mx - 0.035, my - 0.1], [mx, my - 0.1], [mx, my], [mx - 0.14, my], [mx - 0.14, my - 0.015], [0.3, my - 0.015]]) casting.lineTo(x, y);
+  casting.quadraticCurveTo(0.17, my + 0.01, 0.125, my + 0.08);
+  casting.absellipse(0, MARKER.crest, 0.125, 0.145, -0.1, Math.PI + 0.1, false, 0);
+  casting.quadraticCurveTo(-0.17, my + 0.01, -0.3, my - 0.015);
+  for (const [x, y] of [[-mx + 0.14, my - 0.015], [-mx + 0.14, my], [-mx, my], [-mx, my - 0.1], [-mx + 0.035, my - 0.1], [-mx + 0.035, -my + 0.13], [-mx, -my + 0.13]]) casting.lineTo(x, y);
+  const face = tex.markerTexture();
+  const ironSide = new THREE.MeshStandardMaterial({ color: 0x343c44, roughness: 0.55, metalness: 0.25 });
+  const marker = new THREE.Group();
+  const panel = new THREE.Mesh(slab(casting, 0.055, 0.012, [-mx, MARKER.bottom, MARKER.w, MARKER.top - MARKER.bottom]), [
+    new THREE.MeshStandardMaterial({ map: face.map, bumpMap: face.bump, bumpScale: 3, roughness: 0.55, metalness: 0.1 }),
+    ironSide,
+  ]);
+  panel.castShadow = panel.receiveShadow = true;
+  marker.add(panel);
+  // The four bolts that hold it.
+  for (const x of [-1, 1]) {
+    for (const y of [-1, 1]) {
+      const bolt = new THREE.Mesh(new THREE.SphereGeometry(0.026, 14, 8), ironSide);
+      bolt.scale.z = 0.6;
+      bolt.position.set(x * (mx - 0.065), y * (my - 0.055), 0.057);
+      marker.add(bolt);
+    }
+  }
+  marker.position.set(-3.55, 2.94, 0.36);
+  group.add(marker);
 
   // Bells: cast with a real inner wall, and hung far enough in that a full swing stays clear of the masonry.
   const bronze = new THREE.MeshStandardMaterial({ color: 0x6a7059, roughness: 0.42, metalness: 0.55, side: THREE.DoubleSide });

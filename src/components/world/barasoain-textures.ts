@@ -1,5 +1,10 @@
 import * as THREE from "three";
 
+/** Size in metres of the builders' stone in the pediment. */
+export const PLAQUE = { w: 1.5, h: 1.26 };
+/** The marker, measured from the middle of its panel: panel size, top and bottom of the whole casting, middle of the oval. */
+export const MARKER = { w: 1.14, h: 0.86, top: 0.67, bottom: -0.57, crest: 0.525 };
+
 /* Every surface in the 3D scene is painted here at load time, so the scene downloads no images. */
 
 /** Small seeded random generator, so the scene looks the same on every visit. */
@@ -242,19 +247,154 @@ export function doorTexture() {
   return { map: texture(c.el, { repeat: false }), bump: texture(b.el, { srgb: false, repeat: false }) };
 }
 
-/** The builder's stone above the facade, with the inscription readable in photographs of the church. */
+/** Letter height that makes `text` exactly `width` wide, never taller than `max`. */
+function fit(g: CanvasRenderingContext2D, text: string, font: (px: number) => string, width: number, max: number) {
+  g.font = font(100);
+  const px = Math.min(max, (width / g.measureText(text).width) * 100);
+  g.font = font(px);
+}
+
+/** The builders' stone in the pediment: a pale block with the letters cut into it, after photographs. */
 export function plaqueTexture() {
-  const { el, g } = canvas(512, 384);
-  g.fillStyle = "#d9d1bf";
-  g.fillRect(0, 0, 512, 384);
-  g.strokeStyle = "#8d8472";
-  g.lineWidth = 10;
-  g.strokeRect(14, 14, 484, 356);
-  g.fillStyle = "#4a4438";
-  g.textAlign = "center";
-  g.font = "600 54px Georgia, serif";
-  ["FR. J. GIRON", "DIRIGIO", "M. MAGPAYO", "CONSTRUYO", "1885"].forEach((line, i) => g.fillText(line, 256, 88 + i * 62));
-  return texture(el, { repeat: false });
+  const W = 1024;
+  const H = Math.round((W * PLAQUE.h) / PLAQUE.w);
+  const { el, g } = canvas(W, H);
+  const { el: bumpEl, g: h } = canvas(W, H);
+  const rnd = seeded(1885);
+  g.fillStyle = "#dcd5c7";
+  g.fillRect(0, 0, W, H);
+  h.fillStyle = "#c8c8c8";
+  h.fillRect(0, 0, W, H);
+  // Weathered, finely pitted stone.
+  for (let i = 0; i < 5200; i++) {
+    const [x, y, r] = [rnd() * W, rnd() * H, 1 + rnd() * rnd() * 9];
+    const light = rnd() > 0.5;
+    g.fillStyle = light ? "rgba(236,227,208,.16)" : "rgba(120,106,84,.13)";
+    h.fillStyle = light ? "rgba(225,225,225,.22)" : "rgba(130,130,130,.22)";
+    for (const c of [g, h]) {
+      c.beginPath();
+      c.arc(x, y, r, 0, 7);
+      c.fill();
+    }
+  }
+  const lines = ["FR. J. GIRON", "DIRIGIO", "M. MAGPAYO", "CONSTRUYO", "1885"];
+  const widths = [0.66, 0.41, 0.66, 0.66, 0.27];
+  const step = (H * 0.76) / lines.length;
+  const cut = (c: CanvasRenderingContext2D, color: string, dx: number, dy: number, thick: number) => {
+    c.textAlign = "center";
+    c.textBaseline = "alphabetic";
+    c.lineJoin = "round";
+    c.fillStyle = c.strokeStyle = color;
+    c.lineWidth = thick;
+    lines.forEach((line, i) => {
+      fit(c, line, (px) => `400 ${px}px "Helvetica Neue", Arial, sans-serif`, W * widths[i], step * 0.94);
+      const y = H * 0.12 + step * (i + 0.76);
+      c.fillText(line, W / 2 + dx, y + dy);
+      if (thick) c.strokeText(line, W / 2 + dx, y + dy);
+    });
+  };
+  // The light comes from the upper left: the far edge of each cut catches it, the near edge is in shade.
+  cut(g, "rgba(255,248,232,.7)", 4, 5, 1);
+  cut(g, "#857965", 0, 0, 2);
+  cut(g, "#6a5e4c", -2, -2, 0);
+  cut(h, "#5a5a5a", 0, 0, 3);
+  return { map: texture(el, { repeat: false }), bump: texture(bumpEl, { repeat: false, srgb: false }) };
+}
+
+/** What the 1940 marker says, line by line as it is cast, "Congess" included. */
+const MARKER_TEXT = [
+  "Barasoain was originally part of Malolos",
+  "until its official separation on August 31,",
+  "1859. In 1903 it became part of Malolos",
+  "again. The old Church constructed by",
+  "Rev. Francisco Royo, O.S.A., was destroyed",
+  "by fire in May, 1884, but rebuilt by Rev. Juan",
+  "Giron, O.S.A., in 1885. This Church was the",
+  "seat of the Revolutionary Congress which",
+  "convened from the middle of September,",
+  "1898, to the last week of February, 1899,",
+  "under the presidency of Pedro A. Paterno.",
+  "Among the important measures passed by",
+  "the Congess was the Malolos Constitution,",
+  "drafted chiefly by Felipe G. Calderon.",
+];
+
+/**
+ * Face of the cast iron marker beside the main door. The oval carries the committee's name but not its coat of
+ * arms: this site does not reproduce government seals.
+ */
+export function markerTexture() {
+  const W = 1024;
+  const px = W / MARKER.w;
+  const H = Math.round((MARKER.top - MARKER.bottom) * px);
+  const { el, g } = canvas(W, H);
+  const { el: bumpEl, g: h } = canvas(W, H);
+  g.fillStyle = "#3a424b";
+  g.fillRect(0, 0, W, H);
+  h.fillStyle = "#707070";
+  h.fillRect(0, 0, W, H);
+  const Y = (m: number) => (MARKER.top - m) * px;
+  const raised = (draw: (c: CanvasRenderingContext2D) => void) => {
+    g.fillStyle = g.strokeStyle = "#f1f1ec";
+    h.fillStyle = h.strokeStyle = "#ffffff";
+    draw(g);
+    draw(h);
+  };
+  // Raised rim around the panel.
+  for (const [c, color] of [[g, "#59636d"], [h, "#a8a8a8"]] as const) {
+    c.strokeStyle = color;
+    c.lineWidth = 7;
+    c.strokeRect(W * 0.075, Y(MARKER.h / 2 - 0.045), W * 0.85, (MARKER.h - 0.09) * px);
+  }
+  const small = (size: number) => `600 ${size}px Inter, "Helvetica Neue", Arial, sans-serif`;
+  raised((c) => {
+    c.textAlign = "center";
+    c.textBaseline = "alphabetic";
+    // Capitals with small capitals, as on the casting.
+    const line = (text: string, y: number, width: number, max: number) => {
+      const chars = [...text];
+      const sizeOf = (ch: string) => (ch === ch.toUpperCase() ? 1 : 0.8);
+      const measure = (size: number) =>
+        chars.reduce((sum, ch) => {
+          c.font = small(size * sizeOf(ch));
+          return sum + c.measureText(ch.toUpperCase()).width + size * 0.045;
+        }, 0);
+      const size = Math.min(max, (width / measure(100)) * 100);
+      let x = W / 2 - measure(size) / 2;
+      c.textAlign = "left";
+      for (const ch of chars) {
+        c.font = small(size * sizeOf(ch));
+        c.fillText(ch.toUpperCase(), x, y);
+        x += c.measureText(ch.toUpperCase()).width + size * 0.045;
+      }
+    };
+    const top = MARKER.h / 2;
+    line("CHURCH OF BARASOAIN", Y(top - 0.115), W * 0.52, 50);
+    MARKER_TEXT.forEach((t, i) => line(t, Y(top - 0.175 - i * 0.0475), W * 0.8, 41));
+    line("1940", Y(-top - 0.095), W * 0.12, 54);
+    // The oval and the name around it.
+    const cy = Y(MARKER.crest);
+    const [rx, ry] = [0.108 * px, 0.13 * px];
+    c.lineWidth = 6;
+    for (const k of [1, 0.62]) {
+      c.beginPath();
+      c.ellipse(W / 2, cy, rx * k, ry * k, 0, 0, 7);
+      c.stroke();
+    }
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.font = small(23);
+    const name = [..."PHILIPPINES HISTORICAL COMMITTEE · "];
+    name.forEach((ch, i) => {
+      const a = (i / name.length) * Math.PI * 2 - Math.PI * 0.94;
+      c.save();
+      c.translate(W / 2 + Math.sin(a) * rx * 0.81, cy - Math.cos(a) * ry * 0.81);
+      c.rotate(a);
+      c.fillText(ch, 0, 0);
+      c.restore();
+    });
+  });
+  return { map: texture(el, { repeat: false }), bump: texture(bumpEl, { repeat: false, srgb: false }) };
 }
 
 /** Encaustic-style floor tiles for the nave. */
