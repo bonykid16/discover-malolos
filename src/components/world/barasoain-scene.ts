@@ -92,13 +92,34 @@ export type World = {
   dispose(): void;
 };
 
-export function createWorld(canvas: HTMLCanvasElement, opts: { reducedMotion: boolean; onVeil: (v: number) => void; onFrame?: () => void }): World {
+type Options = {
+  reducedMotion: boolean;
+  onVeil: (v: number) => void;
+  onFrame?: () => void;
+  /** Called as each part of the scene is finished, with the share built so far (0 to 1). */
+  onBuilt?: (share: number) => void;
+  /** Stops the building; the promise is then rejected. */
+  signal: AbortSignal;
+};
+
+const PARTS = 7;
+
+/** Builds the scene part by part, handing the page back to the browser in between so it can show the progress. */
+export async function createWorld(canvas: HTMLCanvasElement, opts: Options): Promise<World> {
   const still = opts.reducedMotion;
   const small = window.innerWidth < 768;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
+  let parts = 0;
+  const built = async () => {
+    opts.onBuilt?.(++parts / PARTS);
+    await new Promise((r) => setTimeout(r, 16));
+    if (!opts.signal.aborted) return;
+    renderer.dispose();
+    throw opts.signal.reason;
+  };
   const maxRatio = Math.min(window.devicePixelRatio || 1, small ? 1.6 : 1.75);
   let quality = 1;
 
@@ -146,8 +167,11 @@ export function createWorld(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
   plaza.receiveShadow = true;
   scene.add(plaza);
 
+  await built();
+
   const church = buildChurch();
   scene.add(church.group);
+  await built();
 
   /* ---- trees: leaf cards turned outwards so they shade like a soft crown ---- */
   const rnd = seeded(77);
@@ -217,6 +241,8 @@ export function createWorld(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
   tree(-31, -14, 5.5, 5.4, green, n);
   tree(49, -3, 5, 4.8, green, n);
   tree(-41, 18, 4.2, 3.9, green, n);
+
+  await built();
 
   /* ---- the old tree beside the church: a short trunk, heavy spreading limbs and a thin crown, after photographs ---- */
   {
@@ -305,6 +331,8 @@ export function createWorld(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
     scene.add(trunk, bed, soil, crown);
   }
 
+  await built();
+
   /* ---- lamp posts ---- */
   const iron = new THREE.MeshStandardMaterial({ color: 0x2c5257, roughness: 0.6 });
   const globe = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffe0a0, emissiveIntensity: 0.35, roughness: 0.3 });
@@ -351,6 +379,8 @@ export function createWorld(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
   const poles = Array.from({ length: 5 }, (_, i) => new THREE.Vector3(-23, 0, -2 + i * 5.8));
   const moveFlags = raiseFlags(scene, poles, { still, small });
 
+  await built();
+
   /* ---- falling leaves: pointed, folded along the middle and curled at the tip ---- */
   const petalShape = new THREE.PlaneGeometry(1, 1, 10, 2);
   const lp = petalShape.attributes.position;
@@ -379,6 +409,8 @@ export function createWorld(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
     };
   });
   scene.add(petals);
+
+  await built();
 
   /* ---- state ---- */
   let target = 0;
@@ -581,6 +613,9 @@ export function createWorld(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
     raf = requestAnimationFrame(frame);
   }
 
+  // The graphics card prepares its programs while the page stays responsive.
+  await renderer.compileAsync(scene, camera);
+  await built();
   resize();
   return {
     setProgress(p) {

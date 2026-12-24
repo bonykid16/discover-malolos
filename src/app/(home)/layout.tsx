@@ -1,5 +1,6 @@
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { LoadingScreen } from "@/components/world/loading-screen";
 
 /** The 3D homepage. Its footer is see-through, because the scene stands behind it. */
 export default function HomeLayout({ children }: LayoutProps<"/">) {
@@ -11,6 +12,7 @@ export default function HomeLayout({ children }: LayoutProps<"/">) {
       >
         Skip to content
       </a>
+      <LoadingScreen />
       <SiteHeader />
       <main id="main" className="flex-1">
         {children}

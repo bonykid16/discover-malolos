@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 
 /* Strokes of the mark, in the order they are drawn when the logo animates. */
-const MARK_STROKES = [
+export const MARK_STROKES = [
   "M2 46h52", // ground
   "M6 46V18l5-5 5 5v28", // bell tower
   "M16 46V24h4c0-6 4-11 13-11s13 5 13 11h4v22", // facade

@@ -238,6 +238,18 @@
   }
 }
 
+/* The homepage's loading screen gives way by itself if the scripts never arrive, so the page can still be read. */
+.loading-screen[data-loading] {
+  animation: loading-gives-way 0.8s ease-out 20s forwards;
+}
+@keyframes loading-gives-way {
+  to { opacity: 0; visibility: hidden; }
+}
+/* The header logo waits its turn to draw itself. */
+:root:has(.loading-screen[data-loading]) .logo-draw * {
+  animation-play-state: paused;
+}
+
 @keyframes logo-line {
   to { stroke-dashoffset: 0; }
 }

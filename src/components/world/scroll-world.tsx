@@ -6,6 +6,8 @@ import { photos } from "@/data/photos";
 import type { World } from "./barasoain-scene";
 
 const RING = "malolos:ring-bells";
+/** Tells the loading screen how much of the scene is ready, from 0 to 1. */
+export const BUILT = "malolos:built";
 
 /**
  * A real church bell. It only plays when a visitor rings it.
@@ -99,19 +101,34 @@ export function ScrollWorld() {
   useEffect(() => {
     const canvas = canvasRef.current!;
     let world: World | undefined;
-    let cancelled = false;
+    const stop = new AbortController();
+    let drawn = false;
+    // The first frame is the last part of the work, and the loading screen waits for it.
+    const report = (share: number) => dispatchEvent(new CustomEvent(BUILT, { detail: share }));
     const cleanups: (() => void)[] = [];
 
     void import("./barasoain-scene")
-      .then(({ createWorld }) => {
-        if (cancelled) return;
-        const w = createWorld(canvas, {
+      .then(async ({ createWorld }) => {
+        if (stop.signal.aborted) return;
+        report(0.08);
+        const w = await createWorld(canvas, {
           reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-          onFrame: copyBlurred,
+          signal: stop.signal,
+          onBuilt: (share) => report(0.08 + share * 0.84),
+          onFrame: () => {
+            copyBlurred();
+            if (drawn) return;
+            drawn = true;
+            requestAnimationFrame(() => {
+              setState("ready");
+              report(1);
+            });
+          },
           onVeil: (v) => {
             if (veilRef.current) veilRef.current.style.opacity = String(v);
           },
         });
+        if (stop.signal.aborted) return w.dispose();
         world = w;
 
         let stops: { chapter: number; y: number }[] = [];
@@ -174,15 +191,16 @@ export function ScrollWorld() {
         });
         refresh();
         onVisible();
-        setState("ready");
       })
       .catch((err) => {
+        if (stop.signal.aborted) return;
         console.warn("3D scene unavailable; showing the photograph instead.", err);
-        if (!cancelled) setState("failed");
+        setState("failed");
+        report(1);
       });
 
     return () => {
-      cancelled = true;
+      stop.abort();
       cleanups.forEach((f) => f());
       world?.dispose();
     };
