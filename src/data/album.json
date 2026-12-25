@@ -1,6 +1,7 @@
 [
   {
     "key": "congress-1898",
+    "crop": [0.0, 0.01, 1.0, 0.97],
     "year": "1898",
     "title": "The Malolos Congress opens",
     "text": "Delegates and onlookers fill the nave of Barasoain Church on 15 September 1898.",
@@ -8,6 +9,7 @@
   },
   {
     "key": "congress-1898-hall",
+    "crop": [0.0, 0.01, 1.0, 0.97],
     "year": "1898",
     "title": "The session hall",
     "text": "Flags and rows of delegates inside Barasoain Church, where the Congress met.",
@@ -15,6 +17,7 @@
   },
   {
     "key": "taking-of-malolos-1899",
+    "crop": [0.0, 0.05, 1.0, 0.82],
     "year": "1899",
     "title": "American troops in the town",
     "text": "Soldiers rest beneath trees and tiled roofs, at the taking of Malolos.",
@@ -22,6 +25,7 @@
   },
   {
     "key": "aguinaldo-delegates-1929",
+    "crop": [0.02, 0.03, 0.95, 0.92],
     "year": "c. 1929",
     "title": "The delegates, a generation later",
     "text": "Emilio Aguinaldo, seated at the centre, with ten delegates to the first Assembly of Representatives.",

@@ -1,8 +1,8 @@
 /*
- * Paints the sketchbook's pages into public/images/album, so visitors download finished pictures
+ * Paints the pages of the book of old photographs into public/images/album, so visitors download finished pictures
  * instead of having their browser draw them while they scroll.
  *
- * Run it after changing src/data/album.json, src/data/sketches.json or a drawing:
+ * Run it after changing src/data/album.json or one of its photographs:
  *   1. npm run dev
  *   2. node scripts/build-album.mjs
  *
@@ -28,8 +28,7 @@ if (!browser) throw new Error("No browser found; set BROWSER to its path.");
 
 const json = (p) => JSON.parse(readFileSync(p, "utf8"));
 const credits = json("src/data/photo-credits.json");
-const sketches = json("src/data/sketches.json");
-const pages = json("src/data/album.json").map((p) => ({ ...p, photo: credits[p.key], sketch: sketches[p.key] }));
+const pages = json("src/data/album.json").map((p) => ({ ...p, photo: credits[p.key] }));
 const painter = stripTypeScriptTypes(readFileSync("scripts/album-painter.ts", "utf8"));
 
 const app = spawn(browser, ["--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "album-"))}`, "about:blank"]);
@@ -78,10 +77,7 @@ try {
           return paintSpread(${JSON.stringify(page)}, ${i}, serif, ${narrow}); })()`,
       });
       if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description ?? "Painting failed");
-      for (const kind of ["drawn", "real"]) {
-        const file = `public/images/album/${page.key}-${narrow ? "narrow" : "wide"}-${kind}.webp`;
-        writeFileSync(file, Buffer.from(result.result.value[kind].split(",")[1], "base64"));
-      }
+      writeFileSync(`public/images/album/${page.key}-${narrow ? "narrow" : "wide"}.webp`, Buffer.from(result.result.value.split(",")[1], "base64"));
     }
     console.log(page.key);
   }

@@ -13,15 +13,12 @@ export type AlbumPage = {
   title: string;
   text: string;
   holder: string;
-  /** Whether the page is a drawing made from the photograph, rather than the thing itself. */
-  drawn: boolean;
+  /** A printed cover rather than a photograph. */
+  cover: boolean;
 };
 
-/** An open spread as drawn, and with the photograph itself in the same place. Phones get a layout of their own. */
-const pictures = (key: string, narrow: boolean) => {
-  const base = `/images/album/${key}-${narrow ? "narrow" : "wide"}`;
-  return { drawn: `${base}-drawn.webp`, real: `${base}-real.webp` };
-};
+/** The picture of an open spread. Phones get a layout of their own. */
+const picture = (key: string, narrow: boolean) => `/images/album/${key}-${narrow ? "narrow" : "wide"}.webp`;
 
 const ZOOM = 1.7;
 /** How long the cover takes to swing open or shut, in milliseconds. */
@@ -36,8 +33,8 @@ const half = (url: string | undefined, side: "left" | "right") => (url ? { backg
 const round = "inline-flex size-12 items-center justify-center rounded-full border border-teal/25 bg-cream text-teal transition-colors hover:bg-teal hover:text-white disabled:opacity-40";
 
 /**
- * A sketchbook drawn from old photographs. It lies closed, which costs almost nothing while the page scrolls, and only
- * a click opens it. Then drag, tap or use the buttons to turn a page; the glass shows the photograph beneath.
+ * Old photographs printed in a book. It lies closed, which costs almost nothing while the page scrolls, and only
+ * a click opens it. Then drag, tap or use the buttons to turn a page; the glass enlarges what it lies on.
  */
 export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
   const frameRef = useRef<HTMLDivElement>(null);
@@ -51,7 +48,7 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
   const [narrow, setNarrow] = useState<boolean | null>(null); // unknown until the book is near
   const [phase, setPhase] = useState<"closed" | "opening" | "open" | "closing">("closed");
   const [bookmark, setBookmark] = useState(0); // the spread the cover opens on
-  const spreads = useMemo(() => (narrow === null ? [] : pages.map((p) => pictures(p.key, narrow))), [pages, narrow]);
+  const spreads = useMemo(() => (narrow === null ? [] : pages.map((p) => picture(p.key, narrow))), [pages, narrow]);
   const nextRef = useRef<HTMLButtonElement>(null);
   const openRef = useRef<HTMLButtonElement>(null);
   const [glass, setGlass] = useState(false);
@@ -89,7 +86,7 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
         : Promise.all(
             spreads.map((s) => {
               const img = new window.Image();
-              img.src = s.drawn;
+              img.src = s;
               return img.decode();
             }),
           ).catch((err) => console.warn("A page of the album could not be loaded.", err));
@@ -107,7 +104,7 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
   // Once open, the turning pages take the place of the still ones.
   useEffect(() => {
     if (phase !== "open") return;
-    book.current = openBook(bookRef.current!, spreads.map((s) => s.drawn), {
+    book.current = openBook(bookRef.current!, spreads, {
       start: showing.current,
       reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       onTurn: setIndex,
@@ -152,7 +149,7 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
       now.y += (goal.y - now.y) * 0.14;
       const there = Math.abs(goal.x - now.x) + Math.abs(goal.y - now.y) < 0.004;
       if (there) Object.assign(now, goal);
-      // Exactly flat at rest, so the drawings are at their sharpest.
+      // Exactly flat at rest, so the pages are at their sharpest.
       tilt.style.transform = now.x || now.y ? `rotateX(${now.x.toFixed(3)}deg) rotateY(${now.y.toFixed(3)}deg)` : "";
       raf = there ? 0 : requestAnimationFrame(run);
     };
@@ -185,8 +182,8 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
     const el = bookRef.current!;
     const lens = loupe.querySelector("canvas")!;
     const g = lens.getContext("2d")!;
-    // The photographs are opened off the main thread, so neither scrolling nor a page turn waits for them.
-    const photographs: ImageBitmap[] = [];
+    // The pages are opened off the main thread, so neither scrolling nor a page turn waits for them.
+    const sheets: ImageBitmap[] = [];
     let closed = false;
     const narrow = matchMedia("(max-width: 767px)").matches;
     const at = narrow ? { x: 0.74, y: 0.45 } : { x: 1, y: 0.62 }; // shares of the book
@@ -201,11 +198,11 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
       if (lens.width !== size) lens.width = lens.height = size;
       g.fillStyle = "#f1ece0";
       g.fillRect(0, 0, size, size);
-      const picture = photographs[showing.current];
-      if (!picture) return;
+      const sheet = sheets[showing.current];
+      if (!sheet) return;
       const k = (size / lens.clientWidth) * ZOOM;
       g.imageSmoothingQuality = "high";
-      g.drawImage(picture, size / 2 - at.x * w * k, size / 2 - at.y * h * k, w * k, h * k);
+      g.drawImage(sheet, size / 2 - at.x * w * k, size / 2 - at.y * h * k, w * k, h * k);
     };
     redraw.current = place;
     // A turning leaf pushes the glass out of its way; afterwards it slides back to where it was put.
@@ -240,12 +237,12 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
     void (async () => {
       const first = showing.current;
       for (const i of spreads.map((_, n) => (n + first) % spreads.length)) {
-        const picture = await createImageBitmap(await (await fetch(spreads[i].real)).blob());
-        if (closed) return picture.close();
-        photographs[i] = picture;
+        const sheet = await createImageBitmap(await (await fetch(spreads[i])).blob());
+        if (closed) return sheet.close();
+        sheets[i] = sheet;
         if (i === showing.current) place();
       }
-    })().catch((err) => console.warn("A photograph could not be opened.", err));
+    })().catch((err) => console.warn("A page could not be enlarged.", err));
     loupe.addEventListener("pointerdown", down);
     loupe.addEventListener("pointermove", move);
     loupe.addEventListener("pointerup", up);
@@ -253,7 +250,7 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
     addEventListener("resize", place);
     return () => {
       closed = true;
-      photographs.forEach((p) => p.close());
+      sheets.forEach((p) => p.close());
       redraw.current = () => {};
       cancelAnimationFrame(raf);
       shove.current = () => {};
@@ -273,7 +270,7 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
   const page = pages[index];
   const ready = phase === "open";
   const shut = phase === "closed" || phase === "closing";
-  const still = spreads[bookmark]?.drawn;
+  const still = spreads[bookmark];
   return (
     <div
       ref={frameRef}
@@ -365,7 +362,7 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
               className="inline-flex min-h-12 items-center gap-2 rounded-full border border-teal/25 bg-cream px-5 text-sm font-semibold text-teal transition-colors hover:bg-teal hover:text-white disabled:opacity-40 aria-pressed:bg-teal aria-pressed:text-white"
             >
               <Search aria-hidden className="size-4" />
-              See the photograph
+              Magnifying glass
             </button>
             <button type="button" className={round} aria-label="Close the book" disabled={!ready} onClick={close}>
               <X aria-hidden className="size-5" />
@@ -380,7 +377,7 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
           {page.title}, {page.year}. {page.text} {page.photo.alt}
         </p>
         <p>
-          {page.drawn ? "Drawn from the photograph" : "Printed cover"}: {page.holder}. {page.photo.credit?.license}.{" "}
+          {page.cover ? page.holder : `Photograph: ${page.holder}`}. {page.photo.credit?.license}.{" "}
           <a href={page.photo.credit?.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-teal underline underline-offset-2">
             View the original
           </a>

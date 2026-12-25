@@ -72,12 +72,12 @@ src/
   app/(site)/        public pages
   app/(v1)/          version 1 of the homepage, at /v1
   components/home/   version 1 homepage sections (hero, then-and-now, people, food, map…)
-  components/world/  version 2 homepage: the 3D church, flags and sketchbook
+  components/world/  version 2 homepage: the 3D church, flags and the book of old photographs
   components/ui/     shared pieces such as the Photo component
   data/              sample content, photo alt text and credits
   lib/               data access, SEO helpers, types
 public/images/       optimised, licensed photos
-scripts/             tools that draw the sketchbook pages
+scripts/             tools that print the pages of the book of old photographs
 docs/                case study and screenshots
 ```
 
