@@ -1,6 +1,6 @@
 import * as THREE from "three";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import * as tex from "./barasoain-textures";
+import { Builder, type V3 } from "./builder";
 
 /*
  * A simplified model of Barasoain Church and its plaza. Proportions were read off the site's own
@@ -8,54 +8,8 @@ import * as tex from "./barasoain-textures";
  * illustration, not a measured survey. The facade's front face is z = 0 and the nave runs to -z.
  */
 
-type V3 = [number, number, number];
 
 const DOOR = { w: 3.2, spring: 3.2 };
-
-/** Collects geometry per material, then merges it so the whole building is a few draw calls. */
-class Builder {
-  private parts = new Map<THREE.Material, THREE.BufferGeometry[]>();
-
-  add(geo: THREE.BufferGeometry, mat: THREE.Material, pos: V3 = [0, 0, 0], rot: V3 = [0, 0, 0], scale: V3 = [1, 1, 1]) {
-    const g = geo.index ? geo.toNonIndexed() : geo.clone();
-    g.applyMatrix4(
-      new THREE.Matrix4().compose(new THREE.Vector3(...pos), new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)), new THREE.Vector3(...scale)),
-    );
-    for (const name of Object.keys(g.attributes)) if (!["position", "normal", "uv"].includes(name)) g.deleteAttribute(name);
-    if (!this.parts.has(mat)) this.parts.set(mat, []);
-    this.parts.get(mat)!.push(g);
-  }
-
-  box(mat: THREE.Material, size: V3, pos: V3, rot?: V3) {
-    this.add(new THREE.BoxGeometry(...size), mat, pos, rot);
-  }
-
-  /** `userData.tile` on a material is the size in metres of one texture repeat, mapped by world position. */
-  build(parent: THREE.Object3D) {
-    for (const [mat, list] of this.parts) {
-      const g = mergeGeometries(list)!;
-      const tile = mat.userData.tile as number | undefined;
-      if (tile) {
-        const p = g.attributes.position;
-        const n = g.attributes.normal;
-        const uv = g.attributes.uv;
-        for (let i = 0; i < p.count; i++) {
-          const ax = Math.abs(n.getX(i));
-          const ay = Math.abs(n.getY(i));
-          const az = Math.abs(n.getZ(i));
-          if (ay > 0.75) uv.setXY(i, p.getX(i) / tile, p.getZ(i) / tile);
-          else if (ax > az) uv.setXY(i, p.getZ(i) / tile, p.getY(i) / tile);
-          else uv.setXY(i, p.getX(i) / tile, p.getY(i) / tile);
-        }
-      }
-      const mesh = new THREE.Mesh(g, mat);
-      mesh.castShadow = !mat.userData.noCast;
-      mesh.receiveShadow = true;
-      parent.add(mesh);
-      list.forEach((x) => x.dispose());
-    }
-  }
-}
 
 function archPath<T extends THREE.Path>(path: T, cx: number, y0: number, w: number, spring: number): T {
   const r = w / 2;

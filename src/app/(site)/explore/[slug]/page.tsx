@@ -6,6 +6,7 @@ import { DestinationCard } from "@/components/cards/destination-card";
 import { DetailSkeleton, InfoPanel, InfoRow, LocationMap, Prose } from "@/components/ui/detail";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { CasaRealView } from "@/components/world/casa-real-view";
 import { getDestinationBySlug, getDestinations, toStaticParams } from "@/lib/data";
 import { notFoundMetadata, pageMetadata } from "@/lib/seo";
 
@@ -49,6 +50,8 @@ async function DestinationContent({ params }: { params: PageProps<"/explore/[slu
         image={destination.image}
         crumbs={[{ label: "Explore", href: "/explore" }, { label: destination.name }]}
       />
+
+      {slug === "casa-real-shrine" ? <CasaRealView /> : null}
 
       <div className="container-page grid gap-12 py-14 lg:grid-cols-[1fr_22rem] lg:py-20">
         <Prose paragraphs={destination.description} />

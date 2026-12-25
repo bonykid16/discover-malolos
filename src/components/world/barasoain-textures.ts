@@ -18,14 +18,14 @@ export function seeded(seed: number) {
   };
 }
 
-function canvas(w: number, h: number) {
+export function canvas(w: number, h: number) {
   const el = document.createElement("canvas");
   el.width = w;
   el.height = h;
   return { el, g: el.getContext("2d")! };
 }
 
-function texture(el: HTMLCanvasElement, { srgb = true, repeat = true } = {}) {
+export function texture(el: HTMLCanvasElement, { srgb = true, repeat = true } = {}) {
   const t = new THREE.CanvasTexture(el);
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
   if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -33,7 +33,7 @@ function texture(el: HTMLCanvasElement, { srgb = true, repeat = true } = {}) {
   return t;
 }
 
-function speckle(g: CanvasRenderingContext2D, w: number, h: number, n: number, rnd: () => number, alpha: number) {
+export function speckle(g: CanvasRenderingContext2D, w: number, h: number, n: number, rnd: () => number, alpha: number) {
   for (let i = 0; i < n; i++) {
     g.fillStyle = rnd() > 0.5 ? `rgba(255,250,235,${alpha * rnd()})` : `rgba(50,42,32,${alpha * rnd()})`;
     const s = 1 + rnd() * 3;
