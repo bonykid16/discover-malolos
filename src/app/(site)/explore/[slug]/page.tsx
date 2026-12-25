@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Info, MapPin, Tag } from "lucide-react";
+import { Info, Landmark, MapPin, Tag } from "lucide-react";
 import { DestinationCard } from "@/components/cards/destination-card";
 import { DetailSkeleton, InfoPanel, InfoRow, LocationMap, Prose } from "@/components/ui/detail";
 import { PageHeader } from "@/components/ui/page-header";
@@ -39,7 +39,7 @@ async function DestinationContent({ params }: { params: PageProps<"/explore/[slu
   if (!destination) notFound();
 
   const related = (await getDestinations(destination.category.slug)).filter((d) => d.id !== destination.id).slice(0, 3);
-  const { latitude, longitude } = destination;
+  const { latitude, longitude, marker } = destination;
 
   return (
     <>
@@ -54,7 +54,21 @@ async function DestinationContent({ params }: { params: PageProps<"/explore/[slu
       {slug === "casa-real-shrine" ? <CasaRealView /> : null}
 
       <div className="container-page grid gap-12 py-14 lg:grid-cols-[1fr_22rem] lg:py-20">
-        <Prose paragraphs={destination.description} />
+        <div>
+          <Prose paragraphs={destination.description} />
+          {marker ? (
+            <figure className="mt-10 max-w-[68ch] rounded-2xl bg-sand/60 p-6 sm:p-8">
+              <h2 className="text-2xl leading-tight text-teal">What the marker says</h2>
+              <blockquote lang={marker.lang} className="mt-4 leading-relaxed text-charcoal">
+                <p className="font-semibold">{marker.title}</p>
+                <p className="mt-2">{marker.text}</p>
+              </blockquote>
+              <figcaption className="mt-4 text-sm text-muted">
+                Historical marker installed by the {marker.installedBy}, {marker.installedOn}.
+              </figcaption>
+            </figure>
+          ) : null}
+        </div>
         <div className="space-y-6">
           <InfoPanel>
             <InfoRow icon={MapPin} label="Address">
@@ -63,6 +77,11 @@ async function DestinationContent({ params }: { params: PageProps<"/explore/[slu
             <InfoRow icon={Tag} label="Category">
               {destination.category.name}
             </InfoRow>
+            {destination.heritageStatus ? (
+              <InfoRow icon={Landmark} label="Heritage status">
+                {destination.heritageStatus}
+              </InfoRow>
+            ) : null}
             <InfoRow icon={Info} label="Hours & fees">
               {destination.visitorInfo ?? "Not yet verified. Please check locally before visiting."}
             </InfoRow>

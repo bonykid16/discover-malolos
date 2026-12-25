@@ -27,6 +27,16 @@ export type Category = {
   description?: string;
 };
 
+/** A historical marker set up at a place, in the words it carries. */
+export type HistoricalMarker = {
+  title: string;
+  text: string;
+  /** Language of the text, for screen readers. */
+  lang: string;
+  installedBy: string;
+  installedOn: string;
+};
+
 export type Destination = {
   id: string;
   slug: string;
@@ -41,6 +51,9 @@ export type Destination = {
   coordinateSource?: string;
   /** Opening hours, fees, tips. Only shown when verified and entered in admin. */
   visitorInfo: string | null;
+  /** Declared heritage status, where there is one. */
+  heritageStatus?: string;
+  marker?: HistoricalMarker;
   image: Photo | null;
   featured?: boolean;
 };
