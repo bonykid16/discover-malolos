@@ -47,9 +47,38 @@ export const destinations: Destination[] = [
     summary:
       "The Minor Basilica of the Immaculate Conception, seat of the Diocese of Malolos and a landmark of the city's historic center.",
     description: [
-      "The Basilica Minore de Immaculada Concepcion stands at the heart of the old town, facing a plaza that fills with processions on feast days.",
-      "During the First Philippine Republic its convent served as the office of President Emilio Aguinaldo.",
+      "Standing at the heart of Malolos, the Basilica Minore of Our Lady of the Immaculate Conception is more than a place of worship. It is a landmark that has witnessed centuries of faith, cultural transformation, and defining moments in Philippine history.",
+      "Established in 1580 by the Augustinian missionaries, the cathedral has endured fires, earthquakes, and the upheavals of revolution. Its historic convent became associated with President Emilio Aguinaldo and the First Philippine Republic, while its grounds witnessed the remarkable story of the Twenty Women of Malolos, who courageously sought access to education in 1888.",
+      "Today, the cathedral serves as the mother church of the Diocese of Malolos and remains a significant symbol of the city’s religious and historical heritage.",
+      "Discover the stories behind one of Bulacan’s most treasured landmarks.",
     ],
+    story: {
+      title: "A Legacy of Faith, History, and Filipino Identity",
+      chaptersTitle: "A Church That Witnessed History",
+      chapters: [
+        {
+          title: "The Twenty Women of Malolos",
+          text: "In 1888, twenty women from Malolos made a historic appeal to Spanish Governor-General Valeriano Weyler for the opportunity to study Spanish. Their determination became an important chapter in the struggle for education and women’s participation in society.",
+        },
+        {
+          title: "The Presidential Residence",
+          text: "During the First Philippine Republic, the convent of Malolos Church served as a presidential residence associated with Emilio Aguinaldo, connecting the cathedral complex to the country’s early republican government.",
+        },
+        {
+          title: "A Minor Basilica",
+          text: "In 1999, Pope John Paul II elevated Malolos Cathedral to the rank of Minor Basilica, recognizing its importance within the Catholic Church.",
+        },
+      ],
+      seeTitle: "Explore Its Heritage",
+      see: [
+        "The historic church facade",
+        "The bell tower and statue of the Immaculate Conception",
+        "The main altar and religious artwork",
+        "The church interior and stained-glass windows",
+        "The historic convent and its connection to the First Philippine Republic",
+      ],
+      closing: "More than four centuries of faith. A witness to history. A lasting symbol of Malolos.",
+    },
     address: "Malolos Historic Town Center, Malolos, Bulacan",
     latitude: 14.84233,
     longitude: 120.811589,

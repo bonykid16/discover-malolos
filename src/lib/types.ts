@@ -10,6 +10,7 @@ export type PhotoCredit = {
   author: string;
   license: string;
   licenseUrl?: string;
+  /** Empty when no page is known to show it. */
   sourceUrl: string;
 };
 
@@ -37,6 +38,17 @@ export type HistoricalMarker = {
   installedOn: string;
 };
 
+/** A longer account of a place, shown around its description. */
+export type PlaceStory = {
+  /** Heading above the description. */
+  title: string;
+  chaptersTitle: string;
+  chapters: { title: string; text: string }[];
+  seeTitle: string;
+  see: string[];
+  closing: string;
+};
+
 export type Destination = {
   id: string;
   slug: string;
@@ -54,6 +66,7 @@ export type Destination = {
   /** Declared heritage status, where there is one. */
   heritageStatus?: string;
   marker?: HistoricalMarker;
+  story?: PlaceStory;
   image: Photo | null;
   featured?: boolean;
 };

@@ -84,9 +84,10 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
       phase === "closing"
         ? null
         : Promise.all(
-            spreads.map((s) => {
+            // The page it opens on and its neighbours; the book fetches the others as they come near.
+            [0, 1, -1].map((n) => {
               const img = new window.Image();
-              img.src = s;
+              img.src = spreads.at((showing.current + n) % spreads.length)!;
               return img.decode();
             }),
           ).catch((err) => console.warn("A page of the album could not be loaded.", err));
@@ -183,7 +184,7 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
     const lens = loupe.querySelector("canvas")!;
     const g = lens.getContext("2d")!;
     // The pages are opened off the main thread, so neither scrolling nor a page turn waits for them.
-    const sheets: ImageBitmap[] = [];
+    const sheets = new Map<number, ImageBitmap>();
     let closed = false;
     const narrow = matchMedia("(max-width: 767px)").matches;
     const at = narrow ? { x: 0.74, y: 0.45 } : { x: 1, y: 0.62 }; // shares of the book
@@ -198,13 +199,40 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
       if (lens.width !== size) lens.width = lens.height = size;
       g.fillStyle = "#f1ece0";
       g.fillRect(0, 0, size, size);
-      const sheet = sheets[showing.current];
+      const sheet = sheets.get(showing.current);
       if (!sheet) return;
       const k = (size / lens.clientWidth) * ZOOM;
       g.imageSmoothingQuality = "high";
       g.drawImage(sheet, size / 2 - at.x * w * k, size / 2 - at.y * h * k, w * k, h * k);
     };
-    redraw.current = place;
+    // Only the open page and its neighbours are kept: each takes many megabytes.
+    const near = () => [0, 1, -1].map((n) => (showing.current + n + spreads.length) % spreads.length);
+    let gathering = false;
+    const gather = async () => {
+      if (gathering) return;
+      gathering = true;
+      try {
+        for (let i; !closed && (i = near().find((n) => !sheets.has(n))) !== undefined; ) {
+          const sheet = await createImageBitmap(await (await fetch(spreads[i])).blob());
+          if (closed) return sheet.close();
+          sheets.set(i, sheet);
+          if (i === showing.current) place();
+          for (const [n, old] of sheets) {
+            if (near().includes(n)) continue;
+            old.close();
+            sheets.delete(n);
+          }
+        }
+      } catch (err) {
+        console.warn("A page could not be enlarged.", err);
+      } finally {
+        gathering = false;
+      }
+    };
+    redraw.current = () => {
+      place();
+      void gather();
+    };
     // A turning leaf pushes the glass out of its way; afterwards it slides back to where it was put.
     shove.current = (dir) => {
       const goal = dir === 0 ? home : { x: narrow ? (dir > 0 ? 0.56 : 0.94) : dir > 0 ? 0 : 1, y: narrow ? 0.9 : 0.62 };
@@ -233,16 +261,7 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
       if (held) home = { ...at };
       held = null;
     };
-    place();
-    void (async () => {
-      const first = showing.current;
-      for (const i of spreads.map((_, n) => (n + first) % spreads.length)) {
-        const sheet = await createImageBitmap(await (await fetch(spreads[i])).blob());
-        if (closed) return sheet.close();
-        sheets[i] = sheet;
-        if (i === showing.current) place();
-      }
-    })().catch((err) => console.warn("A page could not be enlarged.", err));
+    redraw.current();
     loupe.addEventListener("pointerdown", down);
     loupe.addEventListener("pointermove", move);
     loupe.addEventListener("pointerup", up);
@@ -378,9 +397,11 @@ export function OldAlbum({ pages }: { pages: AlbumPage[] }) {
         </p>
         <p>
           {page.cover ? page.holder : `Photograph: ${page.holder}`}. {page.photo.credit?.license}.{" "}
-          <a href={page.photo.credit?.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-teal underline underline-offset-2">
-            View the original
-          </a>
+          {page.photo.credit?.sourceUrl ? (
+            <a href={page.photo.credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-teal underline underline-offset-2">
+              See the source
+            </a>
+          ) : null}
         </p>
       </div>
     </div>

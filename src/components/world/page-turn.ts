@@ -61,17 +61,25 @@ export function openBook(book: HTMLElement, spreads: string[], opts: { start?: n
     transformOrigin: "0 0",
   };
   book.textContent = "";
-  // Every spread lies ready under the open page, so none has to be decoded in the middle of a turn.
+  // The nearest spreads lie ready under the open page, so none has to be decoded in the middle of a turn.
   const ready = div(book, { ...size, willChange: "transform" });
-  // They are laid down one at a time, the likeliest first: all at once would hold up the page.
-  const waiting = [1, count - 1, ...spreads.keys()].map((n) => (index + n) % count).filter((n, i, all) => n !== index && all.indexOf(n) === i);
-  let laying = window.setTimeout(function lay() {
-    const next = waiting.shift();
-    if (next === undefined) return;
-    if (!turn) div(ready, { inset: "2px", borderRadius: `${CORNER}px`, backgroundImage: `url(${spreads[next]})`, backgroundSize: "100% 100%" });
-    else waiting.unshift(next); // not while a page is turning
+  // They are laid down one at a time, the likeliest first: all at once would hold up the page. Far ones are taken away.
+  const laid = new Map<number, HTMLElement>();
+  function lay() {
+    if (!turn) {
+      const near = [1, -1, 2, -2].map((n) => (index + n + 2 * count) % count);
+      for (const [n, el] of laid) {
+        if (n === index || near.includes(n)) continue;
+        el.remove();
+        laid.delete(n);
+      }
+      const next = near.find((n) => n !== index && !laid.has(n));
+      if (next === undefined) return;
+      laid.set(next, div(ready, { inset: "2px", borderRadius: `${CORNER}px`, backgroundImage: `url(${spreads[next]})`, backgroundSize: "100% 100%" }));
+    }
     laying = window.setTimeout(lay, 140);
-  }, 140);
+  }
+  let laying = window.setTimeout(lay, 140);
   const sheet = div(book, { ...size, transformStyle: "preserve-3d" });
 
   function paint() {
@@ -152,6 +160,8 @@ export function openBook(book: HTMLElement, spreads: string[], opts: { start?: n
     index = at;
     paint();
     opts.onMoving(0);
+    clearTimeout(laying);
+    laying = window.setTimeout(lay, 140);
   }
 
   function begin(dir: 1 | -1, page?: number) {

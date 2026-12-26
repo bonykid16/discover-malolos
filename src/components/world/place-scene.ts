@@ -1,19 +1,14 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { buildCasaReal } from "./casa-real-model";
+import type { PlaceModel } from "./place-models";
 
-/** Where the visitor can stand. Angles are measured from straight in front of the street side, towards the garden. */
-export const VIEWS = {
-  corner: { turn: 0.74, lift: 0.12, far: 34, at: [-4.5, 3.9, -5.5] },
-  street: { turn: 0, lift: 0.07, far: 31, at: [-9, 3.8, 0] },
-  garden: { turn: 1.62, lift: 0.13, far: 33, at: [0, 3.2, -11.5] },
-} as const;
-export type View = keyof typeof VIEWS;
+export type Place = { look(view: number): void; dispose(): void };
 
-export type House = { look(view: View): void; dispose(): void };
-
-/** The house on its corner, turned by dragging. It is drawn only when something moves, so at rest it costs nothing. */
-export function openHouse(canvas: HTMLCanvasElement, opts: { reducedMotion: boolean; onReady: () => void }): House {
+/** A building turned by dragging. It is drawn only when something moves, so at rest it costs nothing. */
+export async function openPlace(canvas: HTMLCanvasElement, place: PlaceModel, opts: { reducedMotion: boolean; signal: AbortSignal; onReady: () => void }): Promise<Place | null> {
+  const building = await place.build();
+  if (opts.signal.aborted) return null;
+  const k = place.size;
   const small = window.innerWidth < 768;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -24,14 +19,14 @@ export function openHouse(canvas: HTMLCanvasElement, opts: { reducedMotion: bool
   const scene = new THREE.Scene();
   const air = new THREE.Color("#f4efe4");
   scene.background = air;
-  scene.fog = new THREE.Fog(air, 48, 105);
-  const camera = new THREE.PerspectiveCamera(36, 1, 0.5, 300);
+  scene.fog = new THREE.Fog(air, 48 * k, 105 * k);
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.5, 300 * k);
   const sun = new THREE.DirectionalLight(0xfff6e8, 2.7);
-  sun.position.set(24, 30, 22);
-  sun.target.position.set(-7, 0, -9);
+  sun.target.position.set(...place.middle);
+  sun.position.set(31, 30, 31).multiplyScalar(k).add(sun.target.position);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(small ? 2048 : 4096);
-  Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 26, bottom: -26, near: 5, far: 90 });
+  Object.assign(sun.shadow.camera, { left: -30 * k, right: 30 * k, top: 26 * k, bottom: -26 * k, near: 5, far: 100 * k });
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.04;
   // Nothing in the scene moves, so its shadows are cast once.
@@ -40,7 +35,7 @@ export function openHouse(canvas: HTMLCanvasElement, opts: { reducedMotion: bool
   scene.add(new THREE.HemisphereLight(0xf3f8ff, 0xe3dccf, 1.8), sun, sun.target);
 
   const sky = new THREE.Mesh(
-    new THREE.SphereGeometry(200, 32, 16),
+    new THREE.SphereGeometry(200 * k, 32, 16),
     new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
@@ -50,10 +45,10 @@ export function openHouse(canvas: HTMLCanvasElement, opts: { reducedMotion: bool
         "uniform vec3 low, high; varying vec3 d; void main(){ gl_FragColor = vec4(mix(low, high, smoothstep(0.0, 0.36, normalize(d).y)), 1.0);\n#include <colorspace_fragment>\n}",
     }),
   );
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(110, 48).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xe4dccb, roughness: 1 }));
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(110 * k, 48).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xe4dccb, roughness: 1 }));
   ground.position.y = -0.03;
   ground.receiveShadow = true;
-  scene.add(sky, ground, buildCasaReal());
+  scene.add(sky, ground, building);
 
   let queued = 0;
   let ready = false;
@@ -72,17 +67,16 @@ export function openHouse(canvas: HTMLCanvasElement, opts: { reducedMotion: bool
     enableZoom: false,
     enablePan: false,
     rotateSpeed: 0.45,
-    // No photograph shows the rear or most of the far side, so the view stops before them.
-    minAzimuthAngle: -0.55,
-    maxAzimuthAngle: 2.05,
+    minAzimuthAngle: place.turn[0],
+    maxAzimuthAngle: place.turn[1],
     minPolarAngle: 1.02,
-    maxPolarAngle: 1.5,
+    maxPolarAngle: 1.6,
   });
   canvas.style.touchAction = "pan-y"; // a finger moving up or down still scrolls the page
   controls.addEventListener("change", draw);
 
   const now = { turn: 0, lift: 0, far: 0, at: new THREE.Vector3() };
-  const place = () => {
+  const settle = () => {
     // Narrow screens step back until the house fits.
     const far = now.far * Math.max(1, 1.5 / camera.aspect) ** 0.8;
     controls.target.copy(now.at);
@@ -92,9 +86,9 @@ export function openHouse(canvas: HTMLCanvasElement, opts: { reducedMotion: bool
   };
   let walking = 0;
   const stop = () => cancelAnimationFrame(walking);
-  const look = (view: View, atOnce = opts.reducedMotion) => {
+  const look = (view: number, atOnce = opts.reducedMotion) => {
     stop();
-    const goal = VIEWS[view];
+    const goal = place.views[view];
     const from = { turn: controls.getAzimuthalAngle(), lift: Math.PI / 2 - controls.getPolarAngle(), far: now.far, at: now.at.clone() };
     const to = new THREE.Vector3(...goal.at);
     const start = performance.now();
@@ -105,7 +99,7 @@ export function openHouse(canvas: HTMLCanvasElement, opts: { reducedMotion: bool
       now.lift = from.lift + (goal.lift - from.lift) * e;
       now.far = from.far + (goal.far - from.far) * e;
       now.at.lerpVectors(from.at, to, e);
-      place();
+      settle();
       if (f < 1) walking = requestAnimationFrame(step);
     };
     step(start);
@@ -121,13 +115,13 @@ export function openHouse(canvas: HTMLCanvasElement, opts: { reducedMotion: bool
     if (now.far) {
       now.turn = controls.getAzimuthalAngle();
       now.lift = Math.PI / 2 - controls.getPolarAngle();
-      place();
+      settle();
     }
   };
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
   resize();
-  look("corner", true);
+  look(0, true);
 
   return {
     look: (view) => look(view),

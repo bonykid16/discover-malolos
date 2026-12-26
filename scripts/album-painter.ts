@@ -7,6 +7,8 @@ type Page = {
   text: string;
   /** The part of the photograph that is printed, as shares [x, y, w, h]. Without it the page carries a printed cover. */
   crop?: number[];
+  /** An artist's work: shown whole and in its own colours. */
+  painting?: boolean;
 };
 
 /** Size of a painted spread; each page is half as wide. */
@@ -184,11 +186,13 @@ async function paintSpread(page: Page, i: number, serif: string, single: boolean
 
   const [, , cw, ch] = crop ?? [0, 0, 1, 1];
   const ratio = (photo.width * cw) / (photo.height * ch);
+  // Small and nearly square photographs keep to the right-hand page, with their words on the left.
+  const across = crop && photo.width * cw > 450 && ratio > 1.15;
   const box = fit(
     ratio,
     single
       ? { x: P + (crop ? 24 : 50), y: 50, w: P - (crop ? 48 : 90), h: 920 }
-      : crop
+      : across
         ? { x: 50, y: 24, w: SPREAD.w - 100, h: 1140 }
         : { x: P + 130, y: 90, w: P - 260, h: SPREAD.h - 180 },
   );
@@ -201,7 +205,7 @@ async function paintSpread(page: Page, i: number, serif: string, single: boolean
       g.fillText(page.year, P * 1.5, 1090);
       g.font = `400 58px ${serif}`;
       wrap(g, page.title, P * 1.5, 1175, P - 180, 72);
-    } else if (crop) {
+    } else if (across) {
       // A note under the photograph, on the left; the year on the right.
       g.font = `500 52px ${serif}`;
       g.fillText(page.title, 150, 1230);
@@ -225,7 +229,7 @@ async function paintSpread(page: Page, i: number, serif: string, single: boolean
 
   paper(g, i + 1);
   g.globalCompositeOperation = "multiply";
-  g.drawImage(crop ? printed(original, crop, box.w, box.h) : inked(original), box.x, box.y, box.w, box.h);
+  g.drawImage(page.painting ? original : crop ? printed(original, crop, box.w, box.h) : inked(original), box.x, box.y, box.w, box.h);
   g.globalCompositeOperation = "source-over";
   words();
   fold(g);

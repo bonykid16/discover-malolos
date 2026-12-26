@@ -1,11 +1,27 @@
 [
   {
-    "key": "congress-1898",
-    "crop": [0.0, 0.01, 1.0, 0.97],
+    "key": "filipino-soldiers-plaza-1898",
+    "crop": [0, 0, 1, 0.97],
+    "year": "1898",
+    "title": "Filipino soldiers in the plaza",
+    "text": "Troops and townspeople fill the plaza before the cathedral convent. The print is marked J. Zafra, 9-9-98.",
+    "holder": "J. Zafra, California State Library; copy by John Tewell"
+  },
+  {
+    "key": "aguinaldo-arrives-congress-1898",
+    "crop": [0, 0.1, 1, 0.9],
+    "year": "1898",
+    "title": "Aguinaldo arrives for the Congress",
+    "text": "His carriage passes between ranks of soldiers into the churchyard on 15 September 1898.",
+    "holder": "From the book Our New Possessions, 1898, University of California; copy by John Tewell"
+  },
+  {
+    "key": "congress-opening-1898",
+    "crop": [0, 0.03, 1, 0.97],
     "year": "1898",
     "title": "The Malolos Congress opens",
     "text": "Delegates and onlookers fill the nave of Barasoain Church on 15 September 1898.",
-    "holder": "Photographer unknown"
+    "holder": "From an old book in Cornell University Library; copy by John Tewell"
   },
   {
     "key": "congress-1898-hall",
@@ -16,6 +32,62 @@
     "holder": "Photographer unknown"
   },
   {
+    "key": "procession-stone-bridge-1898",
+    "crop": [0, 0.06, 1, 0.94],
+    "year": "1898",
+    "title": "The procession at the stone bridge",
+    "text": "Crowds wait by a triumphal arch as Aguinaldo and his cabinet approach the bridge in carriages, September 1898.",
+    "holder": "From an old book; copy by John Tewell"
+  },
+  {
+    "key": "aguinaldo-proclamation-1899",
+    "crop": [0, 0.03, 1, 0.88],
+    "year": "1899",
+    "title": "Aguinaldo is proclaimed President",
+    "text": "Crowds and riflemen surround the carriages in Malolos on 23 January 1899, the day of the inauguration.",
+    "holder": "Photographer unknown; copy from Pearl of the Orient: Discover Old Philippines"
+  },
+  {
+    "key": "festival-river-road-1899",
+    "crop": [0, 0.11, 1, 0.89],
+    "year": "c. 1899",
+    "title": "A festival day",
+    "text": "Armed men line the road through a crowd, with the cathedral tower behind. Recorded as 1899 or before.",
+    "holder": "California State Library; copy by John Tewell"
+  },
+  {
+    "key": "festival-palm-arbour-1899",
+    "crop": [0, 0.1, 1, 0.9],
+    "year": "c. 1899",
+    "title": "Beneath an arbour of palms",
+    "text": "A crowd gathers in a Malolos street around an arbour of poles and palm leaves. Recorded as 1899 or before.",
+    "holder": "California State Library; copy by John Tewell"
+  },
+  {
+    "key": "advance-on-malolos-1899",
+    "crop": [0, 0.09, 1, 0.89],
+    "year": "1899",
+    "title": "The advance on Malolos",
+    "text": "American soldiers take aim across the dry fields during the advance on Malolos.",
+    "holder": "Underwood & Underwood; copy by John Tewell"
+  },
+  {
+    "key": "hotchkiss-bridge-1899",
+    "crop": [0, 0.02, 1, 0.97],
+    "year": "1899",
+    "title": "A gun crosses the broken bridge",
+    "text": "American soldiers haul a Hotchkiss gun over a patched stone bridge on the way to Malolos.",
+    "holder": "Underwood & Underwood, Library of Congress"
+  },
+  {
+    "key": "cathedral-burning-1899",
+    "crop": [0.012, 0.03, 0.968, 0.93],
+    "year": "1899",
+    "title": "The cathedral on the day of the capture",
+    "text": "Smoke rises behind Malolos Cathedral on 31 March 1899, as American troops gather in the plaza.",
+    "holder": "Perley Fremont Rockett"
+  },
+  {
     "key": "taking-of-malolos-1899",
     "crop": [0.0, 0.05, 1.0, 0.82],
     "year": "1899",
@@ -24,12 +96,116 @@
     "holder": "Perley Fremont Rockett, Library of Congress"
   },
   {
+    "key": "cathedral-ruins-1899",
+    "crop": [0, 0.02, 1, 0.96],
+    "year": "1899",
+    "title": "Beside the smoking ruins",
+    "text": "A man carries a load on his head across the plaza. The card is titled Old Church and smoking Ruins of Aguinaldo’s Headquarters.",
+    "holder": "Underwood & Underwood; copy by John Tewell"
+  },
+  {
+    "key": "ruined-headquarters-1899",
+    "crop": [0, 0.02, 1, 0.96],
+    "year": "1899",
+    "title": "The ruined headquarters",
+    "text": "The burnt convent beside the cathedral, which Aguinaldo had made his headquarters.",
+    "holder": "Underwood & Underwood; copy by John Tewell"
+  },
+  {
+    "key": "cathedral-after-fire-1899",
+    "crop": [0.01, 0.012, 0.98, 0.965],
+    "year": "c. 1899",
+    "title": "The plaza after the fire",
+    "text": "The cathedral still stands, with the damaged convent on its left. The date is an estimate.",
+    "holder": "Photographer unknown"
+  },
+  {
+    "key": "barasoain-church-1899",
+    "crop": [0, 0.03, 1, 0.95],
+    "year": "1899",
+    "title": "Barasoain Church",
+    "text": "The church where the Congress had met, with its bell tower and convent.",
+    "holder": "University of Michigan Special Collections; copy by John Tewell"
+  },
+  {
+    "key": "casa-tribunal-1899",
+    "crop": [0, 0, 1, 0.95],
+    "year": "1899",
+    "title": "The Casa Tribunal",
+    "text": "The stone town hall also served as a jail, where Spanish friars and American prisoners were held.",
+    "holder": "Photographer unknown; University of Michigan Special Collections, copy by John Tewell"
+  },
+  {
+    "key": "tampoy-bridge-1899",
+    "crop": [0.0, 0.24, 1.0, 0.62],
+    "year": "1899",
+    "title": "The stone bridge over the Tampoy",
+    "text": "Men in uniform stop to talk on the bridge that leads to the cathedral plaza.",
+    "holder": "Photographer unknown"
+  },
+  {
+    "key": "malolos-rooftops-1899",
+    "crop": [0, 0.1, 1, 0.9],
+    "year": "c. 1899",
+    "title": "Over the rooftops",
+    "text": "Thatched houses and gardens spread out below, with a church tower on the horizon.",
+    "holder": "Library of Congress; copy by John Tewell"
+  },
+  {
+    "key": "cathedral-plaza-1900",
+    "crop": [0.012, 0.015, 0.976, 0.97],
+    "year": "c. 1900",
+    "title": "The cathedral across the plaza",
+    "text": "Malolos Cathedral and its bell tower, seen over the river wall. The date is an estimate.",
+    "holder": "Photographer unknown"
+  },
+  {
+    "key": "malolos-river-1900",
+    "crop": [0, 0.02, 1, 0.96],
+    "year": "c. 1900",
+    "title": "The river through the town",
+    "text": "An outrigger comes down the Tampoy between houses and landings, when the river was still a road for boats.",
+    "holder": "Underwood & Underwood; copy by John Tewell"
+  },
+  {
+    "key": "malolos-main-street-1900",
+    "crop": [0, 0.02, 1, 0.96],
+    "year": "c. 1900",
+    "title": "The main street",
+    "text": "Three men pause beside a row of stone and wooden houses on the main street of Malolos.",
+    "holder": "American Stereoscopic Company; copy by John Tewell"
+  },
+  {
+    "key": "casa-tribunal-street-1900",
+    "crop": [0.017, 0.024, 0.966, 0.945],
+    "year": "c. 1900",
+    "title": "The street of the Casa Tribunal",
+    "text": "The Casa Tribunal, with its balconies, stands on the left of a quiet Malolos street.",
+    "holder": "Photographer unknown; from an old book in Cornell University Library"
+  },
+  {
+    "key": "malolos-bell-tower-view-1900",
+    "crop": [0.017, 0.03, 0.966, 0.935],
+    "year": "c. 1900",
+    "title": "Malolos from above",
+    "text": "Roofs, trees and rice fields, probably seen from the cathedral’s bell tower.",
+    "holder": "Photographer unknown; from an old book in Cornell University Library"
+  },
+  {
     "key": "aguinaldo-delegates-1929",
     "crop": [0.02, 0.03, 0.95, 0.92],
     "year": "c. 1929",
     "title": "The delegates, a generation later",
     "text": "Emilio Aguinaldo, seated at the centre, with ten delegates to the first Assembly of Representatives.",
     "holder": "U.S. National Archives and Records Administration"
+  },
+  {
+    "key": "women-of-malolos-painting",
+    "painting": true,
+    "year": "1888",
+    "title": "The women of Malolos ask for a school",
+    "text": "A modern painting, not a photograph. Rafael del Casal imagines the young women handing their petition to Governor-General Weyler in December 1888.",
+    "holder": "Painting by Rafael del Casal"
   },
   {
     "key": "rizal-letter-1889",

@@ -53,7 +53,7 @@ try {
 
   mkdirSync("public/images/album", { recursive: true });
   const strokes = [...readFileSync("src/components/site/logo.tsx", "utf8").split("MARK_STROKES = [")[1].split("];")[0].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-  const years = pages.map((p) => +p.year.match(/\d{4}/)[0]);
+  const years = pages.filter((p) => !p.painting).map((p) => +p.year.match(/\d{4}/)[0]);
   const cover = await send("Runtime.evaluate", {
     awaitPromise: true,
     returnByValue: true,

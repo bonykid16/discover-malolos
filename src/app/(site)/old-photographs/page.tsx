@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Malolos, from old photographs",
   description:
-    "A book of photographs of Malolos between 1889 and 1929: the Malolos Congress, the taking of the town and the delegates a generation later.",
+    "A book of photographs of Malolos between 1889 and 1929: the Malolos Congress, Aguinaldo's proclamation, the taking of the town, its cathedral, streets and stone bridge, and the delegates a generation later.",
   path: "/old-photographs",
   image: photos["congress-1898"],
 });

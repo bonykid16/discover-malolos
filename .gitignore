@@ -47,3 +47,6 @@ next-env.d.ts
 
 # local design captures
 /screenshots/
+
+# full-size originals and reference pictures; not all are ours to publish
+/photo-originals/

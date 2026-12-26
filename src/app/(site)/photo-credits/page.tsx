@@ -16,7 +16,7 @@ export default function PhotoCreditsPage() {
         as="h1"
         eyebrow="Attribution"
         title="Photo Credits"
-        description="Photographs on this site come from Wikimedia Commons and are used under the licenses listed below. Some images are resized or cropped for display."
+        description="Most photographs on this site come from Wikimedia Commons and are used under the licenses listed below. Some old photographs come from other collections; where a photographer or date is not known, it says so. Some images are resized or cropped for display."
       />
       <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {allPhotoCredits.map((p) => (
@@ -35,9 +35,11 @@ export default function PhotoCreditsPage() {
                   p.credit?.license
                 )}
               </p>
-              <a href={p.credit?.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-block text-teal underline underline-offset-2">
-                View source on Wikimedia Commons
-              </a>
+              {p.credit?.sourceUrl ? (
+                <a href={p.credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-block text-teal underline underline-offset-2">
+                  {p.credit.sourceUrl.includes("commons.wikimedia.org") ? "View source on Wikimedia Commons" : "See the source"}
+                </a>
+              ) : null}
             </div>
           </li>
         ))}

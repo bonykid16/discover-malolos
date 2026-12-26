@@ -6,7 +6,8 @@ import { DestinationCard } from "@/components/cards/destination-card";
 import { DetailSkeleton, InfoPanel, InfoRow, LocationMap, Prose } from "@/components/ui/detail";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { CasaRealView } from "@/components/world/casa-real-view";
+import { placeModels } from "@/components/world/place-models";
+import { PlaceModelView } from "@/components/world/place-view";
 import { getDestinationBySlug, getDestinations, toStaticParams } from "@/lib/data";
 import { notFoundMetadata, pageMetadata } from "@/lib/seo";
 
@@ -39,7 +40,7 @@ async function DestinationContent({ params }: { params: PageProps<"/explore/[slu
   if (!destination) notFound();
 
   const related = (await getDestinations(destination.category.slug)).filter((d) => d.id !== destination.id).slice(0, 3);
-  const { latitude, longitude, marker } = destination;
+  const { latitude, longitude, marker, story } = destination;
 
   return (
     <>
@@ -51,11 +52,32 @@ async function DestinationContent({ params }: { params: PageProps<"/explore/[slu
         crumbs={[{ label: "Explore", href: "/explore" }, { label: destination.name }]}
       />
 
-      {slug === "casa-real-shrine" ? <CasaRealView /> : null}
+      {slug in placeModels ? <PlaceModelView key={slug} slug={slug} /> : null}
 
       <div className="container-page grid gap-12 py-14 lg:grid-cols-[1fr_22rem] lg:py-20">
         <div>
+          {story ? <h2 className="mb-6 max-w-[24ch] text-3xl leading-tight text-teal sm:text-4xl">{story.title}</h2> : null}
           <Prose paragraphs={destination.description} />
+          {story ? (
+            <div className="max-w-prose text-[1.0625rem] leading-[1.8] text-charcoal/90">
+              <h2 className="mt-14 text-2xl leading-tight text-teal sm:text-3xl">{story.chaptersTitle}</h2>
+              <div className="mt-6 divide-y divide-line border-y border-line">
+                {story.chapters.map((c) => (
+                  <section key={c.title} className="py-6">
+                    <h3 className="text-xl leading-snug text-teal">{c.title}</h3>
+                    <p className="mt-2">{c.text}</p>
+                  </section>
+                ))}
+              </div>
+              <h2 className="mt-14 text-2xl leading-tight text-teal sm:text-3xl">{story.seeTitle}</h2>
+              <ul className="mt-5 list-disc space-y-2 pl-5 marker:text-gold">
+                {story.see.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+              <p className="mt-10 font-serif text-xl leading-relaxed text-teal">{story.closing}</p>
+            </div>
+          ) : null}
           {marker ? (
             <figure className="mt-10 max-w-[68ch] rounded-2xl bg-sand/60 p-6 sm:p-8">
               <h2 className="text-2xl leading-tight text-teal">What the marker says</h2>
