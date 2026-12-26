@@ -4,24 +4,25 @@ An independent city guide for Malolos, Bulacan, the town where the First Philipp
 
 > This is an independent project. It is not an official website of the City Government of Malolos and uses no government seals or logos.
 
-![Homepage hero: Barasoain Church with a scroll parallax](docs/screenshots/hero.jpg)
+![Homepage: a 3D Barasoain Church with the headline Walk into Malolos](docs/screenshots/hero.jpg)
 
 ## Highlights
 
-- **Parallax hero.** The opening photo of Barasoain Church is split into two layers: the sky and the church cut out of the same photo. The sky moves slower than the church as you scroll. Built with CSS scroll-driven animations, no JavaScript, and switched off for visitors who prefer reduced motion.
-- **Then and now.** A drag slider compares the Malolos Congress in Barasoain's nave in 1898 with the same nave today.
-- **People of Malolos.** The Women of Malolos and their 1888 petition, José Rizal's 1889 letter to them, and portraits of the leaders of the 1898–1899 Congress.
-- **Matamis ng Malolos.** A marquee of sweets tied to the town (gorgoria, pastillas de leche, inipit, kakanin, paper pastillas wrappers). It pauses on hover or keyboard focus and turns into a swipeable row when motion is reduced.
-- **Map.** Leaflet with OpenStreetMap tiles, a sepia tint that matches the site, and a street-plan background drawn from OpenStreetMap data.
-- **Animated logo.** The church-and-wordmark logo draws itself in line art on first load.
+- **A homepage you walk through.** Scrolling moves a camera across the plaza of a 3D Barasoain Church, up to the carved stone over the door, among the bells, into the nave and over the rooftops. Flags move as simulated cloth, and one button rings a real church bell.
+- **3D landmarks.** Casa Real and Malolos Cathedral can be turned by hand or seen from set viewpoints on their own pages. They are illustrations modelled from photographs, not measured surveys, and the pages say so.
+- **A book of old photographs.** 27 pages of Malolos from 1889 to 1929, with pages that turn, a magnifying glass, and the source and licence of every picture.
+- **Map.** Leaflet with OpenStreetMap tiles and verified coordinates only.
+- **Reduced motion.** Visitors who ask for less motion get still scenes and simple transitions.
+- **Version 1 is still here.** The first homepage, a photo-led editorial, is kept at `/v1` and at the tag `v1-original`.
 
 ## Screenshots
 
 | | |
 |---|---|
-| ![Then and now slider](docs/screenshots/then-and-now.jpg) | ![Heritage mosaic](docs/screenshots/heritage-mosaic.jpg) |
-| ![People of Malolos](docs/screenshots/people-of-malolos.jpg) | ![Festivals and sweets](docs/screenshots/festivals-and-sweets.jpg) |
-| ![Heritage walk](docs/screenshots/heritage-walk.jpg) | ![Map section](docs/screenshots/map.jpg) |
+| ![Up among the bells of Barasoain](docs/screenshots/bell-tower.jpg) | ![Inside the nave of Barasoain](docs/screenshots/nave.jpg) |
+| ![The landmarks in walking order](docs/screenshots/landmarks.jpg) | ![Singkaban festival](docs/screenshots/festivals.jpg) |
+| ![Casa Real in 3D](docs/screenshots/casa-real.jpg) | ![Malolos Cathedral in 3D](docs/screenshots/cathedral.jpg) |
+| ![The book of old photographs](docs/screenshots/old-photographs.jpg) | ![Map of the landmarks](docs/screenshots/map.jpg) |
 
 <img src="docs/screenshots/phone.jpg" alt="Homepage on a phone" width="260">
 
@@ -30,19 +31,20 @@ An independent city guide for Malolos, Bulacan, the town where the First Philipp
 - [Next.js 16](https://nextjs.org) (App Router, Turbopack, Cache Components) and React 19
 - TypeScript
 - Tailwind CSS v4 with design tokens in `src/app/globals.css`
+- Three.js for the 3D church, landmarks and flags
 - Leaflet and React Leaflet with OpenStreetMap
 - Supabase (`@supabase/ssr`) and Zod, set up for the content database and admin (see Status)
 - Lucide icons, Playfair Display and Inter
 
 ## Pages
 
-Home, Explore, Heritage, Things to Do, Food, Events, Businesses, Map, Gallery, Articles, Search, About, Contact, Photo Credits, Privacy and Terms, plus detail pages for destinations, events, businesses and articles.
+Home, Explore, Heritage, Things to Do, Food, Events, Businesses, Map, Gallery, Old Photographs, Articles, Search, About, Contact, Photo Credits, Privacy and Terms, plus detail pages for destinations, events, businesses and articles.
 
 ## Content and sources
 
 Accuracy and licensing came first:
 
-- **Photos.** Every photo comes from Wikimedia Commons under a free licence (public domain, CC0, CC BY or CC BY-SA), with the author, licence and source recorded in [`src/data/photo-credits.json`](src/data/photo-credits.json) and shown on the site. Nothing is AI-generated. The hero photo was split into layers, and its credit says so.
+- **Photos.** Every photo's author, licence and source is recorded in [`src/data/photo-credits.json`](src/data/photo-credits.json) and shown on the site. Most come from Wikimedia Commons under free licences. Some old photographs have other terms (see Credits). Nothing is AI-generated.
 - **Facts.** Historical dates and claims were checked against Wikipedia and its sources. Anything that couldn't be verified was left out.
 - **Map data.** Coordinates are verified locations only. Map tiles and the street-plan background are © OpenStreetMap contributors (ODbL), credited on the page.
 
@@ -104,4 +106,12 @@ The Supabase variables are listed in [`.env.example`](.env.example). The service
 
 ## Credits
 
-Photographs belong to their authors under the licences listed in [`src/data/photo-credits.json`](src/data/photo-credits.json) and on the site's Photo Credits page. Map data © OpenStreetMap contributors.
+Photographs belong to their authors under the licences listed in [`src/data/photo-credits.json`](src/data/photo-credits.json) and on the site's Photo Credits page. Please check a picture's licence before reusing it:
+
+- 14 old photographs are copies shared by John Tewell under CC BY-NC 2.0, for non-commercial use only.
+- *The Women of Malolos* is a painting by Rafael del Casal, all rights reserved, used here with permission. That permission does not extend to other uses.
+- A few old photographs are believed to be in the public domain because of their age.
+
+Church bell recorded in Balayan, Batangas by [kevp888 (Kevin Luce)](https://freesound.org/people/kevp888/sounds/835107/), trimmed, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Map data © OpenStreetMap contributors.

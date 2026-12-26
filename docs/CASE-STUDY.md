@@ -1,5 +1,7 @@
 # Case study: Discover Malolos
 
+> This describes version 1 of the homepage, kept at `/v1`. The current homepage is a 3D walk through Barasoain Church; see the [README](../README.md).
+
 ## The brief
 
 Malolos is a small city north of Manila with an outsized place in Philippine history: the Malolos Congress met at Barasoain Church in 1898, and the First Philippine Republic was inaugurated there on 23 January 1899. Most city guides for places like this look the same, with a stock hero, a row of icon cards and a "Learn More" button. The goal was a guide that feels made for Malolos.
