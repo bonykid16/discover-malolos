@@ -28,8 +28,13 @@ export default function PrivacyPage() {
           heading: "Contact and suggestion form",
           body: (
             <p>
-              When you use the <Link href="/contact" className="text-teal underline underline-offset-4">contact form</Link>, we store your name, email address,
-              topic and message so our editors can review it and reply. We do not sell or share these details, and we do not add you to mailing lists.
+              When you use the <Link href="/contact" className="text-teal underline underline-offset-4">contact form</Link>, your name, email address, topic and
+              message are emailed to us so we can review them and reply. The email is delivered by{" "}
+              <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-teal underline underline-offset-4">
+                Resend
+              </a>
+              , which handles these details for us and may keep a copy of the message. We do not sell them or share them with anyone else, and we do not add you
+              to mailing lists.
             </p>
           ),
         },

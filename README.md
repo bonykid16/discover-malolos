@@ -64,6 +64,10 @@ npm run lint    # ESLint
 npx tsc --noEmit
 ```
 
+### Contact form
+
+Messages are emailed through [Resend](https://resend.com). Set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` in `.env.local` (and in your host's settings when you deploy). Until both are set, the form tells visitors that it cannot deliver messages yet.
+
 ## Project structure
 
 ```
