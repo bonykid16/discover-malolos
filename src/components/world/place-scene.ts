@@ -4,9 +4,9 @@ import type { PlaceModel } from "./place-models";
 
 export type Place = { look(view: number): void; dispose(): void };
 
-/** A building turned by dragging. It is drawn only when something moves, so at rest it costs nothing. */
+/** A building turned by dragging. It is drawn only when something moves: a place without wind costs nothing at rest, and none costs anything off screen. */
 export async function openPlace(canvas: HTMLCanvasElement, place: PlaceModel, opts: { reducedMotion: boolean; signal: AbortSignal; onReady: () => void }): Promise<Place | null> {
-  const building = await place.build();
+  const { group: building, move } = await place.build();
   if (opts.signal.aborted) return null;
   const k = place.size;
   const small = window.innerWidth < 768;
@@ -29,7 +29,7 @@ export async function openPlace(canvas: HTMLCanvasElement, place: PlaceModel, op
   Object.assign(sun.shadow.camera, { left: -30 * k, right: 30 * k, top: 26 * k, bottom: -26 * k, near: 5, far: 100 * k });
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.04;
-  // Nothing in the scene moves, so its shadows are cast once.
+  // The wind moves things too little to see in their shadows, so these are cast once.
   sun.shadow.autoUpdate = false;
   sun.shadow.needsUpdate = true;
   scene.add(new THREE.HemisphereLight(0xf3f8ff, 0xe3dccf, 1.8), sun, sun.target);
@@ -61,6 +61,22 @@ export async function openPlace(canvas: HTMLCanvasElement, place: PlaceModel, op
       opts.onReady();
     });
   };
+
+  // The wind blows only while the model is on screen, and not for people who ask for less motion.
+  let blowing = 0;
+  let last = 0;
+  const blow = (t: number) => {
+    blowing = requestAnimationFrame(blow);
+    move!(Math.min(0.05, Math.max(0, (t - last) / 1000)));
+    last = t;
+    draw();
+  };
+  const seen = new IntersectionObserver(([e]) => {
+    cancelAnimationFrame(blowing);
+    last = performance.now();
+    if (e.isIntersecting) blowing = requestAnimationFrame(blow);
+  });
+  if (move && !opts.reducedMotion) seen.observe(canvas);
 
   const controls = new OrbitControls(camera, canvas);
   Object.assign(controls, {
@@ -127,6 +143,8 @@ export async function openPlace(canvas: HTMLCanvasElement, place: PlaceModel, op
     look: (view) => look(view),
     dispose() {
       stop();
+      seen.disconnect();
+      cancelAnimationFrame(blowing);
       cancelAnimationFrame(queued);
       observer.disconnect();
       controls.dispose();
@@ -135,6 +153,7 @@ export async function openPlace(canvas: HTMLCanvasElement, place: PlaceModel, op
         o.geometry.dispose();
         for (const m of [o.material].flat() as THREE.MeshStandardMaterial[]) {
           m.map?.dispose();
+          m.bumpMap?.dispose();
           m.dispose();
         }
       });

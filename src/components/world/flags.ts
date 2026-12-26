@@ -3,7 +3,6 @@ import { FLAG_HEADING, philippineFlagTexture, weaveTexture } from "./barasoain-t
 import { createFlagCloth, type FlagCloth } from "./flag-cloth";
 
 const HEIGHT = 1.2;
-const LENGTH = HEIGHT * (2 + FLAG_HEADING);
 const THICK = 0.022;
 const TOP = 8.3;
 /** The halyard runs down the lee side of the pole; the flag is clipped to it. */
@@ -110,7 +109,7 @@ function flagMesh(cloth: FlagCloth, material: THREE.Material) {
 }
 
 /** Light polyester: a fine weave, and sunlight that glows through from the far side. */
-function flagMaterial() {
+export function flagMaterial() {
   const weave = weaveTexture();
   weave.repeat.set(24, 12);
   const mat = new THREE.MeshStandardMaterial({ map: philippineFlagTexture(), bumpMap: weave, bumpScale: 0.25, roughness: 0.62, vertexColors: true, side: THREE.DoubleSide });
@@ -125,6 +124,22 @@ function flagMaterial() {
     );
   };
   return mat;
+}
+
+/** One flag of height `h` with its own cloth, already flying when first seen. Place `mesh` at the top of its hoist. */
+export function flyFlag(material: THREE.Material, opts: { h: number; small: boolean; seed: number; delay: number }) {
+  const { h, small, seed, delay } = opts;
+  const sim = createFlagCloth({ w: h * (2 + FLAG_HEADING), h, nx: small ? 21 : 27, ny: small ? 11 : 14, seed, delay });
+  const { mesh, update } = flagMesh(sim, material);
+  for (let k = 0; k < 90; k++) sim.step(1 / 30);
+  update();
+  return {
+    mesh,
+    move(dt: number) {
+      sim.step(dt);
+      update();
+    },
+  };
 }
 
 /** Puts a pole with its fittings at each spot and hoists a flag on it. Returns the step that moves them. */
@@ -160,28 +175,15 @@ export function raiseFlags(scene: THREE.Scene, spots: THREE.Vector3[], opts: { s
 
   const cloth = flagMaterial();
   const flags = spots.map((p, i) => {
-    const sim = createFlagCloth({
-      w: LENGTH,
-      h: HEIGHT,
-      nx: opts.small ? 21 : 27,
-      ny: opts.small ? 11 : 14,
-      seed: 1.3 + i * 1.618,
-      delay: (spots.length - 1 - i) * 0.9, // gusts come across the plaza, towards the church
-    });
-    const { mesh, update } = flagMesh(sim, cloth);
-    mesh.position.set(p.x + LINE + 0.03, TOP, p.z);
-    scene.add(mesh);
-    // Already flying when first seen.
-    for (let k = 0; k < 90; k++) sim.step(1 / 30);
-    update();
-    return { sim, update };
+    // Gusts come across the plaza, towards the church.
+    const flag = flyFlag(cloth, { h: HEIGHT, small: opts.small, seed: 1.3 + i * 1.618, delay: (spots.length - 1 - i) * 0.9 });
+    flag.mesh.position.set(p.x + LINE + 0.03, TOP, p.z);
+    scene.add(flag.mesh);
+    return flag;
   });
 
   return (dt: number) => {
     if (opts.still || dt <= 0) return;
-    for (const f of flags) {
-      f.sim.step(dt);
-      f.update();
-    }
+    for (const f of flags) f.move(dt);
   };
 }

@@ -3,12 +3,15 @@ import type { Group } from "three";
 /** A place to stand: `turn` and `lift` are angles from straight in front, `far` and `at` are metres. */
 export type Standpoint = { label: string; turn: number; lift: number; far: number; at: [number, number, number] };
 
+/** A finished model. `move` advances whatever the wind stirs, by a number of seconds. */
+export type BuiltPlace = { group: Group; move?: (dt: number) => void };
+
 export type PlaceModel = {
   title: string;
   hint: string;
   /** What the model shows, for people who cannot see it. */
   alt: string;
-  build: () => Promise<Group>;
+  build: () => Promise<BuiltPlace>;
   /** The first is where the visitor starts. */
   views: Standpoint[];
   /** How far the view may turn. It stops before the sides no photograph shows. */
@@ -38,7 +41,7 @@ export const placeModels: Record<string, PlaceModel> = {
     title: "Stand before the cathedral",
     hint: "Drag to turn the church, or choose a view.",
     alt: "3D model of Malolos Cathedral: a cream façade with white columns and urns, the old convent on its left, and an eight-sided bell tower on its right carrying a tall white statue of the Virgin Mary",
-    build: () => import("./cathedral-model").then((m) => m.buildCathedral()),
+    build: () => import("./cathedral-model").then(async (m) => ({ group: await m.buildCathedral() })),
     views: [
       { label: "Plaza", turn: -0.24, lift: 0.04, far: 60, at: [-2, 14.8, 0] },
       { label: "Façade", turn: -0.13, lift: 0.01, far: 42, at: [0, 11.4, 0] },

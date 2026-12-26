@@ -1,6 +1,8 @@
 import * as THREE from "three";
-import { CAPIZ, canvas, capizTexture, FLAG_HEADING, leafTexture, philippineFlagTexture, roofTexture, seeded, speckle, texture } from "./barasoain-textures";
+import { CAPIZ, canvas, capizTexture, leafTexture, roofTexture, seeded, speckle, texture } from "./barasoain-textures";
 import { Builder } from "./builder";
+import { flagMaterial, flyFlag } from "./flags";
+import type { BuiltPlace } from "./place-models";
 
 /*
  * Casa Real Shrine, after photographs of its street side, its garden side and part of its rear (the one on its page is
@@ -76,7 +78,7 @@ function signTexture() {
   return texture(el, { repeat: false });
 }
 
-export function buildCasaReal(): THREE.Group {
+export function buildCasaReal(): BuiltPlace {
   const group = new THREE.Group();
   const b = new Builder();
   const mat = (o: THREE.MeshStandardMaterialParameters, tile?: number) => Object.assign(new THREE.MeshStandardMaterial({ roughness: 0.9, ...o }), { userData: { tile } });
@@ -428,6 +430,29 @@ export function buildCasaReal(): THREE.Group {
   /* ---- planting ---- */
   const rnd = seeded(1899);
   const leaves = mat({ map: leafTexture(["#4f7a3c", "#5f8d47", "#719d55", "#426a34"], 6), alphaTest: 0.45, side: THREE.DoubleSide });
+  /**
+   * A light breeze through the planting, slow and never quite repeating. Crowns move more the higher they are;
+   * palm fronds (`stem`) stay fixed where they leave the trunk and move most at the tip. `reach` is in metres.
+   */
+  const time = { value: 0 };
+  const sway = (m: THREE.Material, reach: number, stem = false) => {
+    m.onBeforeCompile = (s) => {
+      Object.assign(s.uniforms, { uTime: time, uReach: { value: reach }, uStem: { value: stem ? 1 : 0 } });
+      s.vertexShader =
+        "uniform float uTime, uReach, uStem;\n" +
+        s.vertexShader.replace(
+          "#include <project_vertex>",
+          `vec3 at = transformed;
+           float bend = uReach * mix(smoothstep(0.0, 4.5, at.y), uv.x * uv.x, uStem);
+           float gust = 0.7 + 0.3 * sin(uTime * 0.31 + at.x * 0.12);
+           transformed.x += bend * gust * (sin(uTime * 0.9 + at.x * 0.6 + at.z * 0.5) + 0.4 * sin(uTime * 1.7 + at.y * 1.3 + at.z));
+           transformed.z += bend * gust * 0.6 * sin(uTime * 0.75 + at.x * 0.5 + 1.3);
+           transformed.y += bend * gust * 0.45 * sin(uTime * 1.15 + at.x * 0.9 + at.z * 0.7);
+           #include <project_vertex>`,
+        );
+    };
+  };
+  sway(leaves, 0.06);
   const card = new THREE.PlaneGeometry(0.55, 0.55);
   const shrub = (x: number, z: number, r: number) => {
     for (let i = 0; i < 90 * r; i++) {
@@ -450,6 +475,7 @@ export function buildCasaReal(): THREE.Group {
   }
 
   const frondMat = mat({ map: frondTexture(), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.75 });
+  sway(frondMat, 0.13, true);
   const trunk = mat({ color: 0xa9a08e });
   const shaft = mat({ color: 0x7d9a58 });
   const palm = (x: number, z: number, h: number, turn: number) => {
@@ -482,36 +508,36 @@ export function buildCasaReal(): THREE.Group {
   /* ---- the sign over the porch, and the flag on its balcony ---- */
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 0.62), new THREE.MeshStandardMaterial({ map: signTexture(), roughness: 0.9 }));
   sign.position.set(middle, FLOOR - 0.52, pz + 0.012);
-  // Blue stripe up, falling in soft folds from the pole.
-  const [fw, fh] = [2 * (1 + FLAG_HEADING / 2), 1];
-  const cloth = new THREE.PlaneGeometry(fw, fh, 48, 16).translate(fw / 2, 0, 0);
-  const cp = cloth.attributes.position;
-  for (let i = 0; i < cp.count; i++) {
-    const [x, y] = [cp.getX(i), cp.getY(i)];
-    const t = x / fw;
-    cp.setXYZ(i, x * 0.9, y - 0.42 * t * t, 0.16 * Math.sqrt(t) * Math.sin(x * 4.4 + y * 1.3) + 0.05 * t * Math.sin(x * 9 - y * 2));
-  }
-  cloth.computeVertexNormals();
-  const flagMat = new THREE.MeshStandardMaterial({ map: philippineFlagTexture(), roughness: 0.85, side: THREE.DoubleSide });
+  // The same cloth as the flags beside Barasoain Church, in one wind for both.
+  const cloth = flagMaterial();
+  const small = window.innerWidth < 768;
   const gold = new THREE.MeshStandardMaterial({ color: 0xd9a944, roughness: 0.3, metalness: 0.6 });
-  /** A flag on a pole of height `h` standing at x, y, z. */
-  const fly = (x: number, y: number, z: number, h: number, turn: number) => {
+  const WIND = 0.74;
+  /** A flag on a pole of height `h` standing at x, y, z. Blue stripe up. */
+  const fly = (x: number, y: number, z: number, h: number, seed: number, delay: number) => {
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.055, h, 12), white);
     pole.position.set(x, y + h / 2, z);
     const ball = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), gold);
     ball.position.set(x, y + h + 0.05, z);
-    const flag = new THREE.Mesh(cloth, flagMat);
-    flag.position.set(x, y + h - 0.6, z);
-    flag.rotation.y = turn;
-    for (const m of [pole, ball, flag]) {
+    for (const m of [pole, ball]) {
       m.castShadow = true;
       m.receiveShadow = true;
       group.add(m);
     }
+    const flag = flyFlag(cloth, { h: 1, small, seed, delay });
+    flag.mesh.position.set(x + Math.cos(WIND) * 0.05, y + h - 0.1, z - Math.sin(WIND) * 0.05);
+    flag.mesh.rotation.y = WIND;
+    group.add(flag.mesh);
+    return flag;
   };
-  fly(middle, FLOOR - 0.25, pz + 0.16, 6.9, -0.35);
-  fly(12.6, 0.27, -9, 8.4, 0.9);
+  const flags = [fly(middle, FLOOR - 0.25, pz + 0.16, 6.9, 1.3, 0), fly(12.6, 0.27, -9, 8.4, 4.5, 1.6)];
   sign.receiveShadow = true;
   group.add(sign);
-  return group;
+  return {
+    group,
+    move(dt) {
+      time.value += dt;
+      for (const f of flags) f.move(dt);
+    },
+  };
 }
